@@ -27,6 +27,24 @@ npx serve .
 
 The app checks for `window.claude` and falls back automatically.
 
+### Your data: backup and moving between versions
+
+The **Your data** button in the header shows what's saved and has **Export backup**, which saves everything (recipes, plans, grocery list, tasks, projects) as `Household HQ backup YYYY-MM-DD.json`. It works in both versions.
+
+**Load a backup** only appears in the browser version. It shows what's in the file and asks before replacing anything. It's turned off in the Claude artifact so synced data can't be overwritten by mistake.
+
+To move your data to the browser version: export a backup in the artifact, open the Pages site, then Your data → Choose backup file → Replace my data. The two versions don't sync after that.
+
+## Publishing on GitHub Pages
+
+1. In the repo, go to **Settings → Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, and save.
+3. After a minute or two the site is at `https://anceris-ops.github.io/household-hq/`.
+
+The `.nojekyll` file tells Pages to serve `index.html` as-is. The site is public, but data never leaves the browser it was entered in.
+
+On a phone, open the site and use **Add to Home Screen** (Share menu on iPhone, ⋮ menu in Chrome on Android). The app opens full screen with its own icon. Browser storage can still be cleared, so export a backup now and then.
+
 ## Design
 
 - Mood: warm and homey, grown-up rather than cute.
