@@ -50,7 +50,7 @@ On a phone, open the site and use **Add to Home Screen** (Share menu on iPhone, 
 - Mood: modern, clean and calm. A well-made utility app, not a decorated one.
 - Palette: white and soft gray surfaces, near-black ink, and one sage accent (`#4D6E52`, `#94B99A` in dark mode). Muted red is only for overdue items and errors, and amber is only for favorites and warnings. Full dark theme.
 - Type: Geist for everything.
-- Logo: a monoline house with a center dot in a sage rounded square. It's also the home-screen icon and favicon.
+- Logo: the folded house, a house built from four flat planes in three sage tones on a light tile. It's also the home-screen icon and favicon.
 - Layout: compact header, segmented tabs on wide screens and a bottom tab bar on phones, flat cards with 1px borders and 12px corners.
 
 ## Data model
