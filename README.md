@@ -6,7 +6,7 @@ A warm, practical home app for planning meals, building the grocery list, and ke
 
 - **Plan:** a Sunday-to-Saturday week with breakfast, lunch and dinner slots, leftovers, batch sizes (½× to 3×), and a Saturday prep view.
 - **Groceries:** builds the list from the week's plan, combines repeat ingredients across recipes, groups items by aisle, and has check-off, "Have it", pantry staples, extras, Copy, and a printable two-column PDF with three blank lines for later additions.
-- **Recipes:** a recipe box with import from cookbook photos, social-video screenshots or pasted text (read by Claude), a review step for lines Claude was unsure about, tags, search, and favorites.
+- **Recipes:** a recipe repository with import from cookbook photos, social-video screenshots or pasted text (read by Claude), categories, searchable keywords, meal-planning tags, timings, notes, optional traditional culinary context, a review queue for incomplete recipes, favorites, and recipe-only JSON import and export.
 - **House:** a due-soon list, recurring maintenance with a ✓-to-reschedule button, a project board (Ideas → Quoting → Scheduled → In progress → Done) with contractor, quote, details and a dated updates log.
 
 ## Running it
@@ -57,8 +57,29 @@ On a phone, open the site and use **Add to Home Screen** (Share menu on iPhone, 
 
 | Store | Path | Shape |
 |---|---|---|
-| Recipes | `recipes/<id>` | `{title, servings, tags[], ingredients[{qty, unit, item, note, aisle}], steps[], source, fav, created}` |
+| Recipes | `recipes/<id>` | `{title, category, keywords[], tags[], servings, prepMinutes, cookMinutes, totalMinutes, equipment[], ingredients[{qty, unit, item, note, aisle, group?, optional?, unsure?}], steps[], notes, substitutions, storageNotes, reheatingNotes, nutritionNotes, source, sourceCredit, sourceFiles[], reviewStatus, warnings[], tcmNotes?, fav, created}` (see Recipe fields) |
 | Week plan | `hq/plan` | `{weeks: {"YYYY-MM-DD" (Sunday): {slots: {"<day>-<b/l/d>": recipeId or "lo:recipeId"}, batch: {recipeId: n}}}}` |
 | Grocery state | `hq/list` | `{checked{}, have{}, staples[], extras[{id, text, aisle, checked}]}` |
 | Maintenance | `tasks/<id>` | `{title, area, every (months), next, last, notes}` |
 | Projects | `projects/<id>` | `{title, status, area, contractor, quote, notes, updates[{id, date, at, text}], created}` |
+
+## Recipe fields
+
+Everything beyond `title`, `servings`, `tags`, `ingredients`, `steps`, `source`, `fav` and `created` is optional, so older recipes keep working. `normRecipe()` keeps any field it doesn't recognise, and the editor rebuilds from the existing record, so warnings, `unsure` flags, source files and future fields survive edits.
+
+- `category`: one primary category. The built-in list is in `CATS`; typing a new one in the editor adds it.
+- `keywords`: lowercase search words (cuisine, main ingredient, method, season). Separate from the meal-planning `tags`, which keep their meaning for the planner.
+- `prepMinutes`, `cookMinutes`, `totalMinutes`: whole minutes, only when the source states them.
+- `ingredients[].group` (for example "Sauce") and `ingredients[].optional` are shown in the recipe view. The grocery list ignores them and works as before. Ranges like "1–2 tbsp" go in `note` with `qty: null`.
+- `source` stays a URL string. `sourceCredit` is the creator or cookbook. `sourceFiles` lists local screenshots or videos by name, hash, time, role, and how a screenshot was matched to a video (`matchMethod`, `evidence`, `confidence`). The files themselves are never copied into the app.
+- `reviewStatus`: `needs-review`, `incomplete` or `ready`. `warnings` lists what needs checking. Both show in the recipe view, and the **Needs review** filter lists them.
+- `nutritionNotes`: general notes only. Any numbers must be labelled as estimates with their assumptions.
+- `tcmNotes`: optional, labelled "Traditional culinary context": `{nature, flavors[], season, method, rationale, source, confidence}`. It is never a health claim.
+
+## Recipe import and export
+
+**Recipes → Import or export** works in both the artifact and the browser version, because it only adds recipes.
+
+- **Export recipes** saves `Household HQ recipes YYYY-MM-DD.json` (`{app, kind: "recipes", version: 2, recipes: [...]}`), with no plans, groceries, tasks or projects.
+- **Choose recipe file** accepts that format, a plain array of recipes, or a full backup (only its recipes are read). You'll see a preview first: new recipes, recipes with the same ID (keep yours or update from the file, keeping favorites), possible duplicates by normalized title, source URL or a shared source file (skip or add), and validation notes. Nothing else in the app changes.
+- Recipe data and media stay out of this repository. Keep import files and source photos outside the repo.
