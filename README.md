@@ -50,8 +50,9 @@ On a phone, open the site and use **Add to Home Screen** (Share menu on iPhone, 
 - Mood: a calmer sibling of the Glow-up '27 dashboard: warm, clean and practical.
 - Palette: warm cream ground (`#F4EFE6`), near-black ink (`#141413`), cards tinted in the sage family (sage, olive-sage, mint, moss), sage accent (`#4D6E52`) for selected states. Muted red only for overdue items and errors, amber only for favorites and warnings. Full dark theme.
 - Type: Manrope for text; Instrument Serif for page and sheet titles.
+- Gradients: a soft, grainy gradient bloom (sage, butter, coral, periwinkle) behind the pages, and gentle gradients on hero cards such as today's column and the cooking panels.
 - Shapes: borderless cards with 28px corners, no shadows, pill buttons and inputs, ink primary buttons.
-- Logo: the folded house, four flat planes in three sage tones on a light tile. It's also the home-screen icon and favicon.
+- Logo: the folded house in white planes over a grainy gradient bloom, with a sage door. It's also the home-screen icon and favicon.
 - Layout: compact header, pill tabs on wide screens and a bottom tab bar on phones.
 
 ## Data model
