@@ -47,11 +47,12 @@ On a phone, open the site and use **Add to Home Screen** (Share menu on iPhone, 
 
 ## Design
 
-- Mood: modern, clean and calm. A well-made utility app, not a decorated one.
-- Palette: white and soft gray surfaces, near-black ink, and one sage accent (`#4D6E52`, `#94B99A` in dark mode). Muted red is only for overdue items and errors, and amber is only for favorites and warnings. Full dark theme.
-- Type: Geist for everything.
-- Logo: the folded house, a house built from four flat planes in three sage tones on a light tile. It's also the home-screen icon and favicon.
-- Layout: compact header, segmented tabs on wide screens and a bottom tab bar on phones, flat cards with 1px borders and 12px corners.
+- Mood: a calmer sibling of the Glow-up '27 dashboard: warm, clean and practical.
+- Palette: warm cream ground (`#F4EFE6`), near-black ink (`#141413`), cards tinted in the sage family (sage, olive-sage, mint, moss), sage accent (`#4D6E52`) for selected states. Muted red only for overdue items and errors, amber only for favorites and warnings. Full dark theme.
+- Type: Manrope for text; Instrument Serif for page and sheet titles.
+- Shapes: borderless cards with 28px corners, no shadows, pill buttons and inputs, ink primary buttons.
+- Logo: the folded house, four flat planes in three sage tones on a light tile. It's also the home-screen icon and favicon.
+- Layout: compact header, pill tabs on wide screens and a bottom tab bar on phones.
 
 ## Data model
 
