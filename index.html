@@ -195,6 +195,36 @@ summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:
 .ir{display:grid;grid-template-columns:70px 86px minmax(0,1fr) 44px;gap:6px;padding:8px;border-radius:10px;margin-bottom:6px;background:var(--soft)}
 .ir .n{grid-column:1/3}.ir .i{grid-column:3/4}.ir .a{grid-column:3/4}
 .ir .rm{grid-row:1;grid-column:4;width:44px;min-height:44px;border:0;background:none;font-size:20px;color:var(--mut)}
+.ir .x{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.ir .x .g{flex:1 1 160px;width:auto}
+.ck2{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;white-space:nowrap;cursor:pointer}
+.ck2 input{width:20px;height:20px;min-height:0;padding:0;margin:0;accent-color:var(--co);flex:none}
+.rfl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rfl select{width:auto;flex:1 1 200px;max-width:340px}
+.rcat{display:block;font-size:13px;font-weight:500;color:var(--co)}
+.tg .rv,.pill.rvp{background:color-mix(in srgb,var(--gold) 16%,var(--card));color:var(--ink)}
+.tg .kw{background:var(--coS);color:var(--co)}
+.revc[aria-pressed=true]{background:color-mix(in srgb,var(--gold) 12%,var(--card));border-color:var(--gold);color:var(--ink)}
+h4.ig{font-size:14px;margin:12px 0 2px;color:var(--mut)}
+.ing .chk{font-size:12px;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--gold) 18%,var(--card));border-radius:6px;padding:1px 6px}
+.pre{white-space:pre-wrap;margin:4px 0 0}
+.wl{margin:6px 0 0;padding-left:18px}.wl li{margin:2px 0}
+.tcm{margin-top:18px;background:var(--soft);border-radius:12px;padding:12px 14px}
+.tcm h3{margin:0 0 2px!important}.tcm p{margin:6px 0 0}
+.tcm dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px 12px;margin:10px 0 0}
+.tcm dt{font-size:12.5px;color:var(--mut)}.tcm dd{margin:0;font-weight:500}
+details.ed{background:none;border:1px solid var(--line);border-radius:12px;padding:2px 12px;margin:14px 0}
+details.ed[open]{padding-bottom:8px}
+.sfl{padding-left:18px;margin:6px 0}.sfl li{margin:6px 0;font-size:14px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0 10px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
+.rvb{border-top:1px solid var(--line);margin-top:16px;padding-top:4px}
+.rch{border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:4px 12px 6px;display:flex;flex-wrap:wrap;gap:0 16px}
+.rch legend{font-size:14px;font-weight:500;padding:0 4px}
+.rpl{list-style:none;padding:0;margin:10px 0 0;max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.rpl li{padding:8px 12px;border-bottom:1px solid var(--line)}.rpl li:last-child{border-bottom:0}
+.pill{display:inline-block;font-size:12px;font-weight:500;border-radius:6px;padding:1px 7px;background:var(--soft);color:var(--mut)}
+.pill.new{background:var(--coS);color:var(--co)}.pill.dup{background:var(--pkS);color:var(--pk)}
 .ir.uns{background:color-mix(in srgb,var(--gold) 12%,var(--card));box-shadow:inset 3px 0 0 var(--gold)}
 @media(min-width:700px){.ir{grid-template-columns:70px 86px minmax(0,1.3fr) minmax(0,1fr) 130px 44px}.ir .n,.ir .i,.ir .a{grid-column:auto}.ir .rm{grid-column:auto}}
 .warn{background:color-mix(in srgb,var(--gold) 10%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));border-radius:10px;padding:10px 12px;font-size:15px;margin:10px 0}
@@ -330,14 +360,75 @@ if(have.length)h+=`<details><summary>Already have (${have.length})</summary>${ha
 h+=`<details${stp.length?'':''}><summary>Pantry staples, skipped automatically (${st.length})</summary><p class="note">Items you always keep in stock. ${stp.length?'This week they cover: '+esc(stp.map(e=>e.item).join(', '))+'.':''}</p>${st.map(s=>`<div class="gi"><div class="tx">${esc(s)}</div><div class="ex"><button class="btn sm" data-act="unstaple" data-i="${esc(s)}">Remove</button></div></div>`).join('')}</details>`;
 return h}
 
-function vRecipes(){const list=Object.values(R).sort((a,b)=>(b.created||0)-(a.created||0));
-let h=`<div class="bar"><h2>Recipe box</h2><button class="btn pk" data-act="import">Import a recipe</button><button class="btn" data-act="manual">Add by hand</button></div><input id="rq" type="search" placeholder="Search recipes or ingredients" value="${esc(rq)}" aria-label="Search recipes"><div class="chips"><button class="chip favc" data-act="tag" data-t="__fav" aria-pressed="${tagF==='__fav'}">★ Favorites (${Object.values(R).filter(r=>r.fav).length})</button>${TAGS.map(t=>`<button class="chip" data-act="tag" data-t="${t}" aria-pressed="${tagF===t}">${t}</button>`).join('')}</div><div id="rgrid">${grid(list)}</div>`;
+/* recipe repository: fields, normalization, review */
+const CATS=['Breakfast & brunch','Soups & stews','Salads','Main dishes','Sides & vegetables','Grains, rice & noodles','Sauces, dressings & condiments','Appetizers & snacks','Baking & desserts','Drinks'];
+const RSTAT=[['needs-review','Needs review'],['incomplete','Incomplete'],['ready','Ready']];
+const NATURE=['warming','neutral','cooling'],CONF=['low','medium','high'];
+const arr=v=>Array.isArray(v)?v:[];
+const uniq=a=>[...new Set(a)];
+const strs=v=>(Array.isArray(v)?v:typeof v==='string'?v.split(/[,\n]/):[]).map(s=>String(s).trim()).filter(Boolean);
+const lines=v=>(Array.isArray(v)?v:typeof v==='string'?v.split('\n'):[]).map(s=>String(s).trim()).filter(Boolean);
+const txt=v=>Array.isArray(v)?v.map(String).join('\n'):v==null?'':String(v);
+const mins=v=>{const n=parseQty(v);return n!=null&&isFinite(n)&&n>=0?Math.round(n):null};
+const stOf=r=>RSTAT.some(s=>s[0]===r.reviewStatus)?r.reviewStatus:'ready';
+const stLab=s=>(RSTAT.find(x=>x[0]===s)||[,''])[1];
+const needsRev=r=>stOf(r)!=='ready';
+const allCats=()=>uniq(CATS.concat(Object.values(R).map(r=>r.category).filter(Boolean)));
+const tmin=m=>m==null?'':m<60?m+' min':Math.floor(m/60)+' hr'+(m%60?' '+m%60+' min':'');
+const timeLine=r=>[['Prep',r.prepMinutes],['Cook',r.cookMinutes],['Total',r.totalMinutes]].filter(x=>x[1]!=null).map(x=>x[0]+' '+tmin(x[1])).join(' · ');
+const okId=v=>typeof v==='string'&&/^[\w-]{1,80}$/.test(v);
+function normIng(g){g=isObj(g)?g:{item:String(g||'')};const raw=String(g.unit||'').trim(),u=raw.toLowerCase(),okU=UNITS.includes(u);
+const o=Object.assign({},g,{qty:parseQty(g.qty),unit:okU?u:'',item:String(g.item||'').trim().toLowerCase(),note:[okU?'':raw,String(g.note||'').trim()].filter(Boolean).join(' '),aisle:AISLES.includes(g.aisle)?g.aisle:'Other'});
+if(o.qty!=null&&!isFinite(o.qty))o.qty=null;
+const grp=String(g.group||'').trim();if(grp)o.group=grp;else delete o.group;
+if(g.optional===true)o.optional=true;else delete o.optional;
+if(g.unsure===true)o.unsure=true;else delete o.unsure;return o}
+function normTcm(t){if(!isObj(t))return null;const o=Object.assign({},t,{label:'Traditional culinary context',nature:NATURE.includes(t.nature)?t.nature:'',flavors:strs(t.flavors).map(s=>s.toLowerCase()),season:String(t.season||'').trim(),method:String(t.method||'').trim(),rationale:String(t.rationale||'').trim(),source:String(t.source||'').trim(),confidence:CONF.includes(t.confidence)?t.confidence:''});
+return o.nature||o.flavors.length||o.season||o.method||o.rationale?o:null}
+/* Keeps every field it doesn't know about, so older records and future fields survive edits and imports. */
+function normRecipe(o){o=isObj(o)?o:{};const r=Object.assign({},o);
+r.id=okId(o.id)?o.id:uid('r');
+r.title=String(o.title||'').trim().slice(0,200)||'Untitled recipe';
+const cat=String(o.category||'').trim();if(cat)r.category=cat;else delete r.category;
+r.keywords=uniq(strs(o.keywords).map(k=>k.toLowerCase())).slice(0,40);
+r.tags=uniq(arr(o.tags).filter(t=>TAGS.includes(t)));
+r.servings=parseQty(o.servings)||null;
+for(const k of['prepMinutes','cookMinutes','totalMinutes']){const m=mins(o[k]);if(m!=null)r[k]=m;else delete r[k]}
+r.equipment=strs(o.equipment);
+r.ingredients=arr(o.ingredients).map(normIng).filter(g=>g.item);
+r.steps=lines(o.steps);
+for(const k of['notes','substitutions','storageNotes','reheatingNotes','nutritionNotes']){const t=txt(o[k]).trim();if(t)r[k]=t;else delete r[k]}
+r.source=typeof o.source==='string'?o.source.trim():'';
+r.sourceFiles=arr(o.sourceFiles).filter(isObj).map(f=>Object.assign({},f,{name:String(f.name||'').trim()})).filter(f=>f.name);
+r.warnings=uniq(lines(o.warnings));
+const tc=normTcm(o.tcmNotes);if(tc)r.tcmNotes=tc;else delete r.tcmNotes;
+r.reviewStatus=RSTAT.some(s=>s[0]===o.reviewStatus)?o.reviewStatus:(!r.ingredients.length||!r.steps.length)?'incomplete':(r.warnings.length||r.ingredients.some(g=>g.unsure))?'needs-review':'ready';
+if(o.fav)r.fav=true;else delete r.fav;
+r.created=typeof o.created==='number'?o.created:Date.now();
+return r}
+
+/* recipe box */
+let catF='',kwF='';
+const normT=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+const normU=s=>String(s||'').trim().toLowerCase().replace(/^https?:\/\/(www\.)?/,'').replace(/[?#].*$/,'').replace(/\/+$/,'');
+function rFilter(list){const q=rq.trim().toLowerCase();return list.filter(r=>{
+if(tagF==='__fav'&&!r.fav)return false;if(tagF==='__rev'&&!needsRev(r))return false;if(tagF&&tagF[0]!=='_'&&!(r.tags||[]).includes(tagF))return false;
+if(catF&&(catF==='__none'?!!r.category:r.category!==catF))return false;if(kwF&&!(r.keywords||[]).includes(kwF))return false;if(!q)return true;
+const hay=[r.title,r.category,...(r.keywords||[]),...(r.tags||[]),...(r.ingredients||[]).map(g=>g.item),r.notes,(r.tcmNotes||{}).nature].join(' ').toLowerCase();return q.split(/\s+/).every(w=>hay.includes(w))})}
+function vRecipes(){const list=Object.values(R).sort((a,b)=>(b.created||0)-(a.created||0)),all=Object.values(R),rev=all.filter(needsRev).length;
+const cc={};let none=0;for(const r of all){if(r.category)cc[r.category]=(cc[r.category]||0)+1;else none++}
+const kc={};for(const r of all)for(const k of r.keywords||[])kc[k]=(kc[k]||0)+1;
+const kws=Object.keys(kc).sort((a,b)=>kc[b]-kc[a]||a.localeCompare(b));
+if(catF&&catF!=='__none'&&!cc[catF])catF='';if(kwF&&!kc[kwF])kwF='';
+let h=`<div class="bar"><h2>Recipe box</h2><button class="btn pk" data-act="import">Import a recipe</button><button class="btn" data-act="manual">Add by hand</button><button class="btn" data-act="rio">Import or export</button></div><input id="rq" type="search" placeholder="Search titles, ingredients, keywords" value="${esc(rq)}" aria-label="Search recipes">
+<div class="rfl"><select id="catf" aria-label="Category"><option value="">All categories (${all.length})</option>${allCats().filter(c=>cc[c]).map(c=>`<option value="${esc(c)}"${catF===c?' selected':''}>${esc(c)} (${cc[c]})</option>`).join('')}${none?`<option value="__none"${catF==='__none'?' selected':''}>No category (${none})</option>`:''}</select>${kws.length?`<select id="kwf" aria-label="Keyword"><option value="">Any keyword</option>${kws.map(k=>`<option value="${esc(k)}"${kwF===k?' selected':''}>${esc(k)} (${kc[k]})</option>`).join('')}</select>`:''}</div>
+<div class="chips"><button class="chip favc" data-act="tag" data-t="__fav" aria-pressed="${tagF==='__fav'}">★ Favorites (${all.filter(r=>r.fav).length})</button>${rev?`<button class="chip revc" data-act="tag" data-t="__rev" aria-pressed="${tagF==='__rev'}">Needs review (${rev})</button>`:''}${TAGS.map(t=>`<button class="chip" data-act="tag" data-t="${t}" aria-pressed="${tagF===t}">${t}</button>`).join('')}</div><div id="rgrid">${grid(list)}</div>`;
 if(list.some(r=>r.sample))h+='<p class="note">The three sample recipes are here so you can try the planner. Delete them anytime.</p>';
 return h}
-function grid(list){const q=rq.trim().toLowerCase(),f=list.filter(r=>(!tagF||(tagF==='__fav'?r.fav:(r.tags||[]).includes(tagF)))&&(!q||r.title.toLowerCase().includes(q)||(r.ingredients||[]).some(g=>String(g.item).toLowerCase().includes(q))));
+function grid(list){const f=rFilter(list);
 if(!list.length)return`<div class="empty-s">Your recipe box is empty. Snap a cookbook page, upload screenshots or paste a recipe to start.</div>`;
 if(!f.length)return`<p class="mut">No recipes match.</p>`;
-return`<div class="rgrid">${f.map(r=>`<div class="rcw"><button class="rc" data-act="open" data-id="${esc(r.id)}"><h3>${esc(r.title)}</h3><div class="tg">${(r.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div><small class="mut">${(r.ingredients||[]).length} ingredients${r.servings?' · serves '+esc(r.servings):''}${r.source?' · '+esc(host(r.source)):''}</small></button>${favBtn(r)}</div>`).join('')}</div>`}
+return`<div class="rgrid">${f.map(r=>{const tl=r.totalMinutes!=null?tmin(r.totalMinutes):'';return`<div class="rcw"><button class="rc" data-act="open" data-id="${esc(r.id)}"><h3>${esc(r.title)}</h3>${r.category?`<span class="rcat">${esc(r.category)}</span>`:''}<div class="tg">${needsRev(r)?`<span class="rv">${stLab(stOf(r))}</span>`:''}${(r.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div><small class="mut">${(r.ingredients||[]).length} ingredients${tl?' · '+esc(tl):''}${r.servings?' · serves '+esc(nice(r.servings)):''}${r.source?' · '+esc(host(r.source)):''}</small></button>${favBtn(r)}</div>`}).join('')}</div>`}
 const favBtn=r=>`<button class="fav${r.fav?' on':''}" data-act="fav" data-id="${esc(r.id)}" aria-pressed="${!!r.fav}" aria-label="${r.fav?'Remove from favorites':'Mark as favorite'}: ${esc(r.title)}">${r.fav?'★':'☆'}</button>`;
 const tRow=t=>`<div class="gi tk${daysTo(t.next)<0?' od':''}"><button class="cb" data-act="done" data-id="${esc(t.id)}" aria-label="Mark ${esc(t.title)} done">✓</button><button class="tb" data-act="task" data-id="${esc(t.id)}">${esc(t.title)}<small>${dueLab(t.next)} · every ${esc(t.every)} mo${t.area?' · '+esc(t.area):''}</small></button><div class="ex"><button class="btn sm" data-act="snooze" data-id="${esc(t.id)}">+2 wks</button></div></div>`;
 function vHouse(){const ds=dueSoon(30),all=Object.values(T).sort((a,b)=>daysTo(a.next)-daysTo(b.next)),pr=Object.values(P);
@@ -367,8 +458,22 @@ function sSlot(k){const[i,m]=k.split('-'),lab=MEALS.find(x=>x[0]===m),cur=week()
 const list=Object.values(R).sort((a,b)=>(!!b.fav-!!a.fav)||((b.tags||[]).includes(tagW))-((a.tags||[]).includes(tagW))||a.title.localeCompare(b.title));
 open(`<h2>${DAYS[i]}, ${fmt(addD(ws,+i))} · ${lab[1]}</h2>${ck.length?`<p class="lab">Leftovers from this week</p><div class="chips">${ck.map(id=>`<button class="chip" data-act="pick" data-k="${k}" data-v="lo:${esc(id)}" aria-pressed="${cur==='lo:'+id}">↻ ${esc(R[id].title)}</button>`).join('')}</div>`:''}<p class="lab">Cook a recipe</p>${list.length?`<div class="rgrid">${list.map(r=>`<button class="rc" data-act="pick" data-k="${k}" data-v="${esc(r.id)}" style="min-height:0${cur===r.id?';border-color:var(--co)':''}"><strong>${r.fav?'<span class="favs" aria-label="Favorite">★</span> ':''}${esc(r.title)}</strong><div class="tg">${(r.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></button>`).join('')}</div>`:'<p class="mut">No recipes yet. Import one in the Recipes tab.</p>'}<div class="acts">${cur?`<button class="btn" data-act="pick" data-k="${k}" data-v="">Clear this slot</button>`:''}<button class="btn" data-act="close">Cancel</button></div>`)}
 
-function sView(id){const r=R[id];if(!r)return;
-open(`<h2>${esc(r.title)}</h2><button class="btn sm favt${r.fav?' on':''}" data-act="fav" data-id="${esc(id)}" data-v="1" aria-pressed="${!!r.fav}">${r.fav?'★ Favorite':'☆ Mark as favorite'}</button><div class="tg" style="margin-top:8px">${(r.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div><p class="mut">${r.servings?'Serves '+esc(r.servings):''}${r.source&&/^https:\/\//.test(r.source)?` · <a href="${esc(r.source)}" target="_blank" rel="noopener">${esc(host(r.source))}</a>`:''}</p><h3>Ingredients</h3><ul class="ing">${(r.ingredients||[]).map(g=>`<li>${esc(ingTx(g))}</li>`).join('')}</ul><h3>Steps</h3><ol class="st">${(r.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="addp"><span class="lab">Add to week of ${fmt(ws)}:</span><select id="pd" aria-label="Day">${DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join('')}</select><select id="pm" aria-label="Meal">${MEALS.map(([m,l,t])=>`<option value="${m}"${(r.tags||[]).includes(t)?' selected':''}>${l}</option>`).join('')}</select><button class="btn p" data-act="addplan" data-id="${esc(id)}">Add</button></div><div class="acts"><button class="btn" data-act="edit" data-id="${esc(id)}">Edit</button><button class="btn" data-act="del" data-id="${esc(id)}">Delete</button></div>`)}
+function ingList(r){const groups=[];for(const g of r.ingredients||[]){const k=g.group||'';let G=groups.find(x=>x.k===k);if(!G)groups.push(G={k,items:[]});G.items.push(g)}
+return groups.map(G=>`${G.k?`<h4 class="ig">${esc(G.k)}</h4>`:''}<ul class="ing">${G.items.map(g=>`<li>${esc(ingTx(g))}${g.optional?' <span class="mut">(optional)</span>':''}${g.unsure?' <span class="chk">check</span>':''}</li>`).join('')}</ul>`).join('')||'<p class="mut">No ingredients saved yet.</p>'}
+function tcmHtml(t){if(!t)return'';const row=(k,v)=>v?`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`:'';
+return`<div class="tcm"><h3>Traditional culinary context</h3><p class="mut">Traditional food-energy ideas (for example from Chinese food culture), for interest only. Not medical advice.</p><dl>${row('Nature',t.nature)}${row('Flavors',(t.flavors||[]).join(', '))}${row('Season',t.season)}${row('Method',t.method)}</dl>${t.rationale?`<p>${esc(t.rationale)}</p>`:''}${t.source||t.confidence?`<p class="mut">${t.source?'Source: '+esc(t.source):''}${t.source&&t.confidence?' · ':''}${t.confidence?'Confidence: '+esc(t.confidence):''}</p>`:''}</div>`}
+const sfItem=f=>`<li><b>${esc(f.name)}</b>${f.role?' · '+esc(f.role):''}${f.confidence?' · '+esc(f.confidence)+' confidence':''}${f.matchMethod||f.evidence?`<br><small class="mut">${esc([f.matchMethod,f.evidence].filter(Boolean).join(': '))}</small>`:''}</li>`;
+function sView(id){const r=R[id];if(!r)return;const st=stOf(r),tl=timeLine(r),w=r.warnings||[];
+const sec=(t,v)=>v?`<h3>${t}</h3><p class="pre">${esc(v)}</p>`:'';
+const meta=[r.servings?'Serves '+esc(nice(r.servings)):'',esc(tl),(r.equipment||[]).length?'Equipment: '+esc(r.equipment.join(', ')):''].filter(Boolean).join(' · ');
+open(`<h2>${esc(r.title)}</h2>${r.category?`<p class="rcat" style="margin:-4px 0 8px">${esc(r.category)}</p>`:''}<button class="btn sm favt${r.fav?' on':''}" data-act="fav" data-id="${esc(id)}" data-v="1" aria-pressed="${!!r.fav}">${r.fav?'★ Favorite':'☆ Mark as favorite'}</button>
+${st!=='ready'?`<div class="warn"><b>${stLab(st)}.</b>${w.length?`<ul class="wl">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:' Check this recipe before cooking from it.'}</div>`:''}
+<div class="tg" style="margin-top:8px">${(r.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}${(r.keywords||[]).map(k=>`<span class="kw">${esc(k)}</span>`).join('')}</div>
+${meta?`<p class="mut">${meta}</p>`:''}<h3>Ingredients</h3>${ingList(r)}<h3>Method</h3>${(r.steps||[]).length?`<ol class="st">${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:'<p class="mut">No method saved yet.</p>'}
+${sec('Notes',r.notes)}${sec('Substitutions',r.substitutions)}${sec('Storage',r.storageNotes)}${sec('Reheating',r.reheatingNotes)}${sec('Nutrition notes',r.nutritionNotes)}${tcmHtml(r.tcmNotes)}
+${r.sourceCredit?`<p class="mut">From ${esc(r.sourceCredit)}</p>`:''}${r.source&&/^https:\/\//.test(r.source)?`<p class="mut">Source: <a href="${esc(r.source)}" target="_blank" rel="noopener">${esc(host(r.source))}</a></p>`:r.source?`<p class="mut">Source: ${esc(r.source)}</p>`:''}
+${(r.sourceFiles||[]).length?`<details class="ed"><summary>Source files (${r.sourceFiles.length})</summary><ul class="sfl">${r.sourceFiles.map(sfItem).join('')}</ul></details>`:''}
+<div class="addp"><span class="lab">Add to week of ${fmt(ws)}:</span><select id="pd" aria-label="Day">${DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join('')}</select><select id="pm" aria-label="Meal">${MEALS.map(([m,l,t])=>`<option value="${m}"${(r.tags||[]).includes(t)?' selected':''}>${l}</option>`).join('')}</select><button class="btn p" data-act="addplan" data-id="${esc(id)}">Add</button></div><div class="acts"><button class="btn" data-act="edit" data-id="${esc(id)}">Edit</button><button class="btn" data-act="del" data-id="${esc(id)}">Delete</button></div>`)}
 
 function sImport(){imgs=[];
 open(`<h2>Import a recipe</h2><p class="mut" style="margin-top:0">Use photos of a cookbook page, screenshots from TikTok or Instagram, or text copied from a website. Use as many as you like. Claude reads them and you check the result before saving.</p><label class="drop"><input type="file" id="imgs" accept="image/*" multiple><b>Take or choose photos</b><span class="mut">Cookbook pages, recipe cards, video screenshots</span></label><div class="thumbs" id="thumbs"></div><div class="fld"><label for="itext">Or paste text, a caption or an ingredient list</label><textarea id="itext" placeholder="Paste the recipe from a website, or a TikTok caption…"></textarea></div><div class="fld"><label for="iurl">Link to the original (optional, saved as the source)</label><input id="iurl" type="url" placeholder="https://…"></div><p class="note">The app can’t open links or watch videos itself. Copy the recipe text, or screenshot the ingredient list, and add it above.</p><div class="acts"><button class="btn pk" data-act="read">Read recipe</button><button class="btn" data-act="manual">Enter by hand</button></div><p id="stat" class="stat" role="status"></p>`)}
@@ -376,16 +481,23 @@ open(`<h2>Import a recipe</h2><p class="mut" style="margin-top:0">Use photos of 
 async function shrink(file){try{const bm=await createImageBitmap(file),sc=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.85))}catch(e){return file}}
 const PROMPT=`You convert recipe material into JSON for a meal-planning and grocery app. The material may be photos of cookbook pages, screenshots of social videos or captions, or pasted web text. Combine everything into ONE recipe.
 Return ONLY JSON of this shape:
-{"title":string,"servings":number|null,"tags":string[],"ingredients":[{"qty":number|null,"unit":string,"item":string,"note":string,"aisle":string,"unsure":boolean}],"steps":string[],"warnings":string[]}
+{"title":string,"category":string,"keywords":string[],"servings":number|null,"prepMinutes":number|null,"cookMinutes":number|null,"totalMinutes":number|null,"equipment":string[],"tags":string[],"ingredients":[{"qty":number|null,"unit":string,"item":string,"note":string,"aisle":string,"group":string,"optional":boolean,"unsure":boolean}],"steps":string[],"notes":string,"substitutions":string,"storageNotes":string,"reheatingNotes":string,"warnings":string[]}
 Rules:
 - item: generic shopping name, lowercase, singular (e.g. "onion", "chicken thigh", "olive oil", "canned chickpeas"). Put variety and preparation in note (e.g. "yellow, diced").
-- qty: a decimal number (1/2 -> 0.5, 1 1/2 -> 1.5). null if no amount is given ("to taste").
+- qty: a decimal number (1/2 -> 0.5, 1 1/2 -> 1.5). null if no amount is given ("to taste"). For a range like "1-2 tbsp" use null and put the range in note.
 - unit: one of ${UNITS.filter(Boolean).join(', ')}, or "" for counted items like 2 eggs. Convert "tablespoons" to tbsp etc. If the unit is something else, put it in note.
 - aisle: one of ${AISLES.join(', ')}.
+- group: the sub-recipe heading an ingredient is listed under (e.g. "Sauce", "Frosting"), else "".
+- optional: true only when the material says the ingredient is optional.
+- category: one of ${CATS.join('; ')}. Use "" if none fits.
+- keywords: up to 8 short lowercase words people would search for: cuisine, main ingredient, cooking method, season.
 - tags: choose from ${TAGS.join(', ')}.
+- servings, prepMinutes, cookMinutes, totalMinutes: only when the material states them. Never estimate; use null and add a warning instead.
+- steps: short, clear steps in your own words. Keep every stated temperature, time and pan size exactly as given.
+- notes, substitutions, storageNotes, reheatingNotes: only what the material says, else "".
 - unsure: true for any line you inferred, guessed or could not read clearly.
-- steps: short, clear steps in your own words.
-- warnings: briefly note anything missing (e.g. "Amounts not shown in the screenshots").
+- warnings: briefly note anything missing or unclear (e.g. "Amounts not shown in the screenshots", "Oven temperature not given").
+- Never add health or medical claims, even if the material makes them.
 If there is no recipe in the material, return {"error":"short reason"}.`;
 async function readRecipe(){const st=$('#stat'),text=$('#itext').value.trim(),url=$('#iurl').value.trim(),btn=sh.querySelector('[data-act=read]');
 const fail=m=>{st.className='stat err';st.textContent=m;btn.disabled=false};
@@ -399,24 +511,90 @@ const out=await sample.json(`${PROMPT}\n\nPASTED TEXT:\n${text||'(none)'}\n\nSOU
 if(!out||out.error)return fail(out&&out.error?'No recipe found: '+out.error:'No recipe found in that material.');
 sEdit(fromAI(out,url),true)}
 catch(e){fail(e&&e.code==='not_granted'?'Recipe reading was not allowed. You can enter it by hand.':e&&e.code==='rate_limited'?'Too many requests just now. Try again in a minute.':'Couldn’t read that. Try clearer photos or paste the text.')}}
-function fromAI(o,url){return{id:uid('r'),title:String(o.title||'Untitled recipe'),servings:Number(o.servings)||null,tags:(Array.isArray(o.tags)?o.tags:[]).filter(t=>TAGS.includes(t)),source:url||'',created:Date.now(),
-ingredients:(Array.isArray(o.ingredients)?o.ingredients:[]).map(g=>{const u=String(g.unit||'').toLowerCase(),okU=UNITS.includes(u);return{qty:parseQty(g.qty),unit:okU?u:'',item:String(g.item||''),note:(okU||!u?'':u+' ')+String(g.note||''),aisle:AISLES.includes(g.aisle)?g.aisle:'Other',unsure:!!g.unsure}}),
-steps:(Array.isArray(o.steps)?o.steps:[]).map(String),warnings:(Array.isArray(o.warnings)?o.warnings:[]).map(String)}}
+function fromAI(o,url){const pick={};for(const k of['title','category','keywords','servings','prepMinutes','cookMinutes','totalMinutes','equipment','tags','ingredients','steps','notes','substitutions','storageNotes','reheatingNotes','warnings'])if(o[k]!=null)pick[k]=o[k];
+pick.ingredients=arr(pick.ingredients).map(g=>isObj(g)?Object.assign({},g,{optional:g.optional===true,unsure:g.unsure===true}):g);
+return normRecipe(Object.assign(pick,{id:uid('r'),source:url||'',created:Date.now()}))}
 
 let draft=null;
-const irow=g=>`<div class="ir${g.unsure?' uns':''}"><input class="q" aria-label="Amount" value="${g.qty!=null?esc(nice(g.qty)):''}" placeholder="Qty"><select class="u" aria-label="Unit">${UNITS.map(u=>`<option value="${u}"${u===g.unit?' selected':''}>${u||'—'}</option>`).join('')}</select><input class="i" aria-label="Item" value="${esc(g.item)}" placeholder="Item"><input class="n" aria-label="Note" value="${esc(g.note)}" placeholder="Note (diced…)"><select class="a" aria-label="Aisle">${AISLES.map(a=>`<option${a===g.aisle?' selected':''}>${a}</option>`).join('')}</select><button class="rm" data-act="rmrow" aria-label="Remove ingredient">×</button></div>`;
-function sEdit(r,fresh){draft=r;const uns=(r.ingredients||[]).some(g=>g.unsure);
-open(`<h2>${fresh?'Check the recipe':'Edit recipe'}</h2>${fresh&&(uns||(r.warnings||[]).length)?`<div class="warn">${uns?'<b>Check the highlighted lines.</b> Claude wasn’t sure about them. ':''}${esc((r.warnings||[]).join(' '))}</div>`:''}
-<div class="fld"><label for="et">Title</label><input id="et" value="${esc(r.title)}"></div><div class="fld"><label for="es">Servings</label><input id="es" inputmode="decimal" value="${esc(r.servings||'')}" style="max-width:140px"></div>
-<p class="lab">Tags</p><div class="chips" id="etags">${TAGS.map(t=>`<button class="chip" data-act="etag" data-t="${t}" aria-pressed="${(r.tags||[]).includes(t)}">${t}</button>`).join('')}</div>
-<p class="lab">Ingredients</p><div id="erows">${(r.ingredients||[]).map(irow).join('')}</div><button class="btn sm" data-act="addrow">+ Ingredient</button>
-<div class="fld"><label for="esteps">Steps, one per line</label><textarea id="esteps" rows="7">${esc((r.steps||[]).join('\n'))}</textarea></div><div class="fld"><label for="esrc">Source link</label><input id="esrc" type="url" value="${esc(r.source||'')}"></div>
+const irow=(g,k)=>`<div class="ir${g.unsure?' uns':''}"${k!=null?` data-k="${k}"`:''}><input class="q" aria-label="Amount" value="${g.qty!=null?esc(nice(g.qty)):''}" placeholder="Qty"><select class="u" aria-label="Unit">${UNITS.map(u=>`<option value="${u}"${u===g.unit?' selected':''}>${u||'—'}</option>`).join('')}</select><input class="i" aria-label="Item" value="${esc(g.item)}" placeholder="Item"><input class="n" aria-label="Note" value="${esc(g.note)}" placeholder="Note (diced…)"><select class="a" aria-label="Aisle">${AISLES.map(a=>`<option${a===g.aisle?' selected':''}>${a}</option>`).join('')}</select><button class="rm" data-act="rmrow" aria-label="Remove ingredient">×</button><div class="x"><input class="g" aria-label="Ingredient group" value="${esc(g.group||'')}" placeholder="Group (e.g. Sauce)"><label class="ck2"><input type="checkbox" class="o"${g.optional?' checked':''}>Optional</label><label class="ck2"><input type="checkbox" class="un"${g.unsure?' checked':''}>Check</label></div></div>`;
+const fld=(id,lab,val,ph,extra)=>`<div class="fld"><label for="${id}">${lab}</label><input id="${id}" value="${esc(val??'')}"${ph?` placeholder="${esc(ph)}"`:''}${extra||''}></div>`;
+const tfld=(id,lab,val,ph,rows)=>`<div class="fld"><label for="${id}">${lab}</label><textarea id="${id}" rows="${rows||3}"${ph?` placeholder="${esc(ph)}"`:''}>${esc(val||'')}</textarea></div>`;
+function sEdit(r,fresh){draft=r;const ing=r.ingredients||[],uns=ing.some(g=>g.unsure),w=r.warnings||[],st=stOf(r),t=r.tcmNotes||{},hasN=r.notes||r.substitutions||r.storageNotes||r.reheatingNotes||r.nutritionNotes;
+const opt=(list,cur)=>list.map(([v,l])=>`<option value="${v}"${v===cur?' selected':''}>${l}</option>`).join('');
+open(`<h2>${fresh?'Check the recipe':'Edit recipe'}</h2>${uns||w.length?`<div class="warn">${uns?'<b>Check the highlighted lines.</b> They were inferred or hard to read. Untick “Check” once a line is right. ':''}${w.length?'Review notes are at the bottom.':''}</div>`:''}
+${fld('et','Title',r.title)}
+<div class="row2"><div class="fld"><label for="ecat">Category</label><input id="ecat" list="catl" value="${esc(r.category||'')}" placeholder="Choose or type a new one"><datalist id="catl">${allCats().map(c=>`<option value="${esc(c)}"></option>`).join('')}</datalist></div>${fld('es','Servings',r.servings!=null?nice(r.servings):'','',' inputmode="decimal"')}</div>
+${fld('ekw','Keywords',(r.keywords||[]).join(', '),'Cuisine, main ingredient, method, season')}
+<p class="lab">Meal-planning tags</p><div class="chips" id="etags">${TAGS.map(x=>`<button class="chip" data-act="etag" data-t="${x}" aria-pressed="${(r.tags||[]).includes(x)}">${x}</button>`).join('')}</div>
+<div class="row3">${fld('ep','Prep (min)',r.prepMinutes,'',' inputmode="numeric"')}${fld('ec','Cook (min)',r.cookMinutes,'',' inputmode="numeric"')}${fld('ett','Total (min)',r.totalMinutes,'',' inputmode="numeric"')}</div>
+${fld('eeq','Equipment',(r.equipment||[]).join(', '),'Dutch oven, stand mixer…')}
+<p class="lab">Ingredients</p><div id="erows">${ing.map((g,k)=>irow(g,k)).join('')}</div><button class="btn sm" data-act="addrow">+ Ingredient</button>
+${tfld('esteps','Method, one step per line',(r.steps||[]).join('\n'),'',7)}
+<details class="ed"${hasN?' open':''}><summary>Notes, substitutions, storage</summary>${tfld('en','Notes',r.notes)}${tfld('esub','Substitutions',r.substitutions)}${tfld('esto','Storage',r.storageNotes,'',2)}${tfld('ereh','Reheating',r.reheatingNotes,'',2)}${tfld('enut','Nutrition notes',r.nutritionNotes,'General notes only. Label any numbers as estimates and say what they assume.',2)}</details>
+<details class="ed"${r.tcmNotes?' open':''}><summary>Traditional culinary context (optional)</summary><p class="mut" style="margin-top:0">Traditional food-energy ideas, for example from Chinese food culture. Not medical advice: don’t record claims that a dish treats or prevents a condition.</p>
+<div class="row2"><div class="fld"><label for="etn">Nature</label><select id="etn"><option value="">Not set</option>${opt(NATURE.map(n=>[n,n[0].toUpperCase()+n.slice(1)]),t.nature)}</select></div>${fld('etf','Flavors',(t.flavors||[]).join(', '),'sweet, pungent…')}</div>
+<div class="row2">${fld('ets','Season',t.season,'Autumn, winter…')}${fld('etm','Cooking method',t.method,'Slow simmer, steam…')}</div>
+${tfld('etr','Why (brief)',t.rationale,'Which ingredients or methods suggest this',2)}<div class="row2">${fld('etsrc','Source',t.source,'Where this comes from')}<div class="fld"><label for="etc">Confidence</label><select id="etc"><option value="">Not set</option>${opt(CONF.map(c=>[c,c[0].toUpperCase()+c.slice(1)]),t.confidence)}</select></div></div></details>
+${fld('esrc','Source link',r.source||'','https://…',' type="url"')}${fld('ecred','Credit',r.sourceCredit||'','Creator or cookbook')}
+${(r.sourceFiles||[]).length?`<p class="lab">Source files</p><ul class="sfl">${r.sourceFiles.map(sfItem).join('')}</ul><p class="note">Kept as references. The files themselves stay where they are.</p>`:''}
+<div class="rvb"><div class="fld"><label for="est">Review status</label><select id="est">${opt(RSTAT,st)}</select></div>${tfld('ewarn','Review notes, one per line',w.join('\n'),'What still needs checking',3)}</div>
 <div class="acts"><button class="btn p" data-act="save">Save recipe</button><button class="btn" data-act="close">Cancel</button></div><p id="estat" class="stat err" role="status"></p>`)}
 function saveDraft(){const title=$('#et').value.trim();if(!title){$('#estat').textContent='Give the recipe a title.';return}
-const ing=[...document.querySelectorAll('#erows .ir')].map(x=>({qty:parseQty(x.querySelector('.q').value),unit:x.querySelector('.u').value,item:x.querySelector('.i').value.trim().toLowerCase(),note:x.querySelector('.n').value.trim(),aisle:x.querySelector('.a').value})).filter(g=>g.item);
-const r={id:draft.id,title,servings:parseQty($('#es').value)||null,tags:[...document.querySelectorAll('#etags .chip[aria-pressed=true]')].map(b=>b.dataset.t),ingredients:ing,steps:$('#esteps').value.split('\n').map(s=>s.trim()).filter(Boolean),source:$('#esrc').value.trim(),created:draft.created||Date.now()};
-if(draft.sample)r.sample=true;if(draft.fav)r.fav=true;
-saveRecipe(r);close();tab='recipes';render();toast('Recipe saved');}
+const v=id=>$('#'+id).value,old=draft.ingredients||[];
+const ing=[...document.querySelectorAll('#erows .ir')].map(x=>{const k=x.dataset.k,base=k!=null&&old[+k]?old[+k]:{};return Object.assign({},base,{qty:parseQty(x.querySelector('.q').value),unit:x.querySelector('.u').value,item:x.querySelector('.i').value.trim().toLowerCase(),note:x.querySelector('.n').value.trim(),aisle:x.querySelector('.a').value,group:x.querySelector('.g').value.trim(),optional:x.querySelector('.o').checked,unsure:x.querySelector('.un').checked})}).filter(g=>g.item);
+const tcm=Object.assign({},draft.tcmNotes||{},{nature:v('etn'),flavors:v('etf'),season:v('ets'),method:v('etm'),rationale:v('etr'),source:v('etsrc'),confidence:v('etc')});
+const r=normRecipe(Object.assign({},draft,{title,category:v('ecat'),keywords:v('ekw'),servings:v('es'),prepMinutes:v('ep'),cookMinutes:v('ec'),totalMinutes:v('ett'),equipment:v('eeq'),tags:[...document.querySelectorAll('#etags .chip[aria-pressed=true]')].map(b=>b.dataset.t),ingredients:ing,steps:v('esteps'),notes:v('en'),substitutions:v('esub'),storageNotes:v('esto'),reheatingNotes:v('ereh'),nutritionNotes:v('enut'),tcmNotes:tcm,source:v('esrc').trim(),sourceCredit:v('ecred').trim(),reviewStatus:v('est'),warnings:v('ewarn'),created:draft.created||Date.now(),updated:Date.now()}));
+if(!r.sourceCredit)delete r.sourceCredit;
+saveRecipe(r);close();tab='recipes';render();toast('Recipe saved')}
+
+/* recipe-only import and export: merges, never replaces other data */
+let rpend=null;
+async function saveJson(btn,fn,obj,ok){const blob=new Blob([JSON.stringify(obj,null,1)],{type:'application/json'});if(btn)btn.disabled=true;
+try{let dl=null;try{dl=window.claude?await claude.use('downloads'):null}catch(e){}
+if(dl)await dl.save({filename:fn,data:blob});
+else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+toast(ok)}
+catch(e){const c=String(e&&(e.code||e.message)||'');toast(/declin|cancel|denied|abort/i.test(c)?'Download cancelled':'Couldn’t save the file. Try again.')}
+finally{if(btn)btn.disabled=false}}
+function sRecipeIO(){rpend=null;const n=cnt(R);
+open(`<h2>Import or export recipes</h2><p class="mut" style="margin-top:0">Recipe files hold recipes only. Meal plans, groceries, house tasks and projects are never included or changed.</p>
+<div class="dsec" style="border:0;margin-top:0;padding-top:0"><h3>Export</h3><p class="mut" style="margin:4px 0 0">Saves all ${n} recipe${n===1?'':'s'} as one portable JSON file.</p><div class="acts"><button class="btn p" data-act="rexp"${n&&mode!=='loading'?'':' disabled'}>Export recipes</button></div></div>
+<div class="dsec"><h3>Import</h3><p class="mut" style="margin:4px 0 0">Adds recipes from a Household HQ recipe file or a full backup. Nothing in your box is replaced unless you choose to: you’ll see what’s new and what looks like a duplicate first.</p><div class="acts"><label class="btn" for="rfile" style="display:inline-flex;align-items:center">Choose recipe file</label><input id="rfile" class="dfile" type="file" accept=".json,application/json"${mode==='loading'?' disabled':''}></div><div id="rimp"></div></div>
+<div class="acts"><button class="btn" data-act="close">Done</button></div>`)}
+const exportRecipes=btn=>saveJson(btn,`Household HQ recipes ${dkey(new Date())}.json`,{app:'household-hq',kind:'recipes',version:2,exported:new Date().toISOString(),count:cnt(R),recipes:Object.values(R).map(r=>clone(r))},'Recipes exported');
+function checkRecipe(raw){const p=[];const ing=arr(raw.ingredients);
+if(!ing.length)p.push('No ingredients');if(!lines(raw.steps).length)p.push('No method');
+const badU=uniq(ing.filter(isObj).map(g=>String(g.unit||'').trim()).filter(u=>u&&!UNITS.includes(u.toLowerCase())));if(badU.length)p.push('Units moved to notes: '+badU.slice(0,3).join(', '));
+if(ing.some(g=>isObj(g)&&g.aisle&&!AISLES.includes(g.aisle)))p.push('Unknown aisles set to Other');
+const badT=arr(raw.tags).filter(t=>!TAGS.includes(t));if(badT.length)p.push('Tags not used here: '+badT.slice(0,3).join(', '));
+if(raw.category&&!CATS.includes(raw.category))p.push('New category: '+String(raw.category).slice(0,40));
+return p}
+const fileKeys=r=>arr(r.sourceFiles).filter(isObj).map(f=>f.sha256||f.name).filter(Boolean);
+async function readRecipeFile(file){const box=$('#rimp');rpend=null;if(!box)return;
+try{if(file.size>20e6)throw new Error('big');const j=JSON.parse(await file.text());let list=null;
+const fromMap=m=>Object.entries(m).map(([k,v])=>isObj(v)?Object.assign({id:k},v):v);
+if(Array.isArray(j))list=j;else if(isObj(j)&&Array.isArray(j.recipes))list=j.recipes;else if(isObj(j)&&isObj(j.recipes))list=fromMap(j.recipes);else if(isObj(j)&&j.app==='household-hq'&&isObj(j.data)&&isObj(j.data.recipes))list=fromMap(j.data.recipes);
+if(!list)throw new Error('shape');
+const items=[],seen=new Set(),have=Object.values(R);let invalid=0;
+for(const raw of list.slice(0,2000)){if(!isObj(raw)||!String(raw.title||'').trim()){invalid++;continue}
+const r=normRecipe(raw);if(seen.has(r.id)){invalid++;continue}seen.add(r.id);
+let kind='new',match=R[r.id]||null;if(match)kind='same';else{const fk=fileKeys(r);match=have.find(x=>normT(x.title)===normT(r.title)||(r.source&&normU(x.source)===normU(r.source))||(fk.length&&fileKeys(x).some(k=>fk.includes(k))))||null;if(match)kind='dup'}
+items.push({r,kind,match,probs:checkRecipe(raw)})}
+if(!items.length)throw new Error('empty');
+rpend={items,invalid};box.innerHTML=rPreview()}
+catch(e){const m=String(e&&e.message);box.innerHTML=`<p class="note" role="alert">${m==='big'?'That file is too large to be a recipe file.':m==='empty'?'No recipes with a title were found in that file.':'That file isn’t a Household HQ recipe file or backup.'}</p>`}}
+function rCount(){if(!rpend)return 0;const same=($('input[name=rsame]:checked')||{}).value,dup=($('input[name=rdup]:checked')||{}).value;return rpend.items.filter(i=>i.kind==='new'||(i.kind==='dup'&&dup==='add')||(i.kind==='same'&&same==='update')).length}
+function rPreview(){const it=rpend.items,c=k=>it.filter(i=>i.kind===k).length,ns=c('same'),nd=c('dup'),rev=it.filter(i=>needsRev(i.r)).length;
+const lab={new:'New',same:'Already in your box',dup:'Possible duplicate'};
+let h=`<div class="dstat">${stat(c('new'),'new recipe')}<div><b>${ns}</b><span>already in your box</span></div><div><b>${nd}</b><span>possible duplicate${nd===1?'':'s'}</span></div><div><b>${rev}</b><span>to review after import</span></div></div>${rpend.invalid?`<p class="note">${rpend.invalid} entr${rpend.invalid===1?'y was':'ies were'} skipped (no title, or repeated in the file).</p>`:''}`;
+if(ns)h+=`<fieldset class="rch"><legend>Recipes with the same ID</legend><label class="ck2"><input type="radio" name="rsame" value="keep" checked>Keep mine</label><label class="ck2"><input type="radio" name="rsame" value="update">Update from the file (keeps favorites)</label></fieldset>`;
+if(nd)h+=`<fieldset class="rch"><legend>Same title, link or source file</legend><label class="ck2"><input type="radio" name="rdup" value="skip" checked>Skip them</label><label class="ck2"><input type="radio" name="rdup" value="add">Add as separate recipes</label></fieldset>`;
+h+=`<ul class="rpl">${it.slice(0,300).map(i=>`<li><div><b>${esc(i.r.title)}</b> <span class="pill ${i.kind}">${lab[i.kind]}</span>${needsRev(i.r)?` <span class="pill rvp">${stLab(stOf(i.r))}</span>`:''}</div><small class="mut">${esc([i.r.category,i.r.ingredients.length+' ingredients',i.r.steps.length+' steps'].filter(Boolean).join(' · '))}${i.match&&i.kind==='dup'?' · matches “'+esc(i.match.title)+'”':''}${i.probs.length?'<br>'+esc(i.probs.join(' · ')):''}</small></li>`).join('')}</ul>${it.length>300?`<p class="note">Showing 300 of ${it.length}.</p>`:''}
+<div class="acts"><button class="btn p" id="rgo" data-act="rimpgo">Add ${rCount()} recipe${rCount()===1?'':'s'}</button><button class="btn" data-act="rimpx">Cancel</button></div>`;return h}
+function applyRecipes(){if(!rpend)return;const same=($('input[name=rsame]:checked')||{}).value,dup=($('input[name=rdup]:checked')||{}).value;let n=0,u=0;
+for(const i of rpend.items){if(i.kind==='new'||(i.kind==='dup'&&dup==='add')){saveRecipe(i.r);n++}
+else if(i.kind==='same'&&same==='update'){const old=R[i.r.id]||{};saveRecipe(normRecipe(Object.assign({},old,i.r,{id:i.r.id,fav:!!(old.fav||i.r.fav),created:old.created||i.r.created,updated:Date.now()})));u++}}
+rpend=null;close();tab='recipes';render();toast(n||u?[n?`${n} added`:'',u?`${u} updated`:''].filter(Boolean).join(', '):'Nothing to add')}
 
 function sPrep(){const w=week(),ck=cooking();
 open(`<h2>Saturday prep</h2><p class="mut" style="margin-top:0">For the week of ${fmt(ws)}. Prep day is Saturday, ${fmt(addD(ws,-1))}.</p><div class="pr">${ck.map(id=>{const r=R[id],m=(w.batch||{})[id]??1;return`<h3>${esc(r.title)}${m!==1?` · ${m===.5?'½':m}× batch`:''}</h3><ul class="ing">${(r.ingredients||[]).map(g=>`<li>${esc(ingTx(g,m))}</li>`).join('')}</ul><ol class="st">${(r.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`}).join('')}</div>`)}
@@ -514,14 +692,18 @@ case'pdf':exportPdf(b);break;
 case'copy':navigator.clipboard.writeText(listText()).then(()=>toast('List copied')).catch(()=>toast('Copying isn’t allowed here'));break;
 case'tag':tagF=tagF===b.dataset.t?'':b.dataset.t;render();break;
 case'import':sImport();break;
-case'manual':sEdit({id:uid('r'),title:'',servings:null,tags:[],ingredients:[{qty:null,unit:'',item:'',note:'',aisle:'Produce'}],steps:[],source:''},false);break;
+case'rio':sRecipeIO();break;
+case'rexp':exportRecipes(b);break;
+case'rimpgo':applyRecipes();break;
+case'rimpx':rpend=null;$('#rimp').innerHTML='';{const f=$('#rfile');if(f)f.value=''}break;
+case'manual':sEdit({id:uid('r'),title:'',servings:null,tags:[],keywords:[],ingredients:[{qty:null,unit:'',item:'',note:'',aisle:'Produce'}],steps:[],source:'',reviewStatus:'ready'},false);break;
 case'read':readRecipe();break;
 case'open':sView(id);break;
 case'edit':sEdit(clone(R[id]),false);break;
 case'del':if(b.dataset.armed){delRecipe(id);close();render();toast('Recipe deleted')}else{b.dataset.armed='1';b.textContent='Tap again to delete';b.classList.add('pk')}break;
 case'addplan':{const w=week(),key=$('#pd').value+'-'+$('#pm').value;w.slots[key]=id;savePlan();close();tab='plan';render();toast('Added to the plan');break}
 case'etag':b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');break;
-case'addrow':$('#erows').insertAdjacentHTML('beforeend',irow({qty:null,unit:'',item:'',note:'',aisle:'Produce'}));$('#erows').lastElementChild.querySelector('.q').focus();break;
+case'addrow':$('#erows').insertAdjacentHTML('beforeend',irow({qty:null,unit:'',item:'',note:'',aisle:'Produce'},null));$('#erows').lastElementChild.querySelector('.q').focus();break;
 case'rmrow':b.closest('.ir').remove();break;
 case'save':saveDraft();break;
 case'fav':{const r=R[id];if(r){const n=Object.assign({},r,{fav:!r.fav});saveRecipe(n);render();if(b.dataset.v)sView(id);toast(n.fav?'Added to favorites':'Removed from favorites')}break}
@@ -545,6 +727,12 @@ if(t.id==='imgs'){imgs=imgs.concat([...t.files]).slice(0,8);$('#thumbs').innerHT
 document.addEventListener('input',e=>{if(e.target.id==='rq'){rq=e.target.value;$('#rgrid').innerHTML=grid(Object.values(R).sort((a,b)=>(b.created||0)-(a.created||0)))}});
 document.addEventListener('submit',e=>{if(e.target.id!=='addx')return;e.preventDefault();const t=$('#xtext').value.trim();if(!t)return;LIST.extras=LIST.extras||[];LIST.extras.push({id:uid('x'),text:t,aisle:$('#xaisle').value,checked:false});saveList();render();$('#xtext').focus()});
 document.addEventListener('change',e=>{if(e.target.id==='dfile'&&e.target.files[0])readBackup(e.target.files[0])});
+document.addEventListener('change',e=>{const t=e.target;
+if(t.id==='rfile'&&t.files[0])readRecipeFile(t.files[0]);
+if(t.id==='catf'){catF=t.value;render()}
+if(t.id==='kwf'){kwF=t.value;render()}
+if(t.name==='rsame'||t.name==='rdup'){const n=rCount(),g=$('#rgo');if(g)g.textContent=`Add ${n} recipe${n===1?'':'s'}`}
+if(t.classList&&t.classList.contains('un'))t.closest('.ir').classList.toggle('uns',t.checked)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sh.hidden)close()});
 
 /* boot */
