@@ -70,11 +70,12 @@ On a phone, open the site and use **Add to Home Screen** (Share menu on iPhone, 
 Everything beyond `title`, `servings`, `tags`, `ingredients`, `steps`, `source`, `fav` and `created` is optional, so older recipes keep working. `normRecipe()` keeps any field it doesn't recognise, and the editor rebuilds from the existing record, so warnings, `unsure` flags, source files and future fields survive edits.
 
 - `category`: one primary category. The built-in list is in `CATS`; typing a new one in the editor adds it.
-- `keywords`: lowercase search words (cuisine, main ingredient, method, season). Separate from the meal-planning `tags`, which keep their meaning for the planner.
+- `cuisines`: cuisine and style tags such as Asian, Chinese, French or TCM-inspired (list in `CUISINES`; others allowed). Shown on cards and filterable.
+- `keywords`: lowercase search words (main ingredient, method, season). Separate from the meal-planning `tags`, which keep their meaning for the planner.
 - `prepMinutes`, `cookMinutes`, `totalMinutes`: whole minutes, only when the source states them.
 - `ingredients[].group` (for example "Sauce") and `ingredients[].optional` are shown in the recipe view. The grocery list ignores them and works as before. Ranges like "1–2 tbsp" go in `note` with `qty: null`.
 - `source` stays a URL string. `sourceCredit` is the creator or cookbook. `sourceFiles` lists local screenshots or videos by name, hash, time, role, and how a screenshot was matched to a video (`matchMethod`, `evidence`, `confidence`). The files themselves are never copied into the app.
-- `reviewStatus`: `needs-review`, `incomplete` or `ready`. `warnings` lists what needs checking. Both show in the recipe view, and the **Needs review** filter lists them.
+- `reviewStatus`: `needs-review`, `incomplete` or `ready`. `warnings` lists what needs checking. Recipes that aren't ready show a review bar with **Looks good, mark ready** (sets `ready`, clears the ingredient `unsure` flags, keeps the warnings as history and stamps `reviewedAt`) and **Edit**. The **Needs review** filter lists them.
 - `nutritionNotes`: general notes only. Any numbers must be labelled as estimates with their assumptions.
 - `tcmNotes`: optional, labelled "Traditional culinary context": `{nature, flavors[], season, method, rationale, source, confidence}`. It is never a health claim.
 
