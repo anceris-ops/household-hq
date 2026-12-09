@@ -400,6 +400,26 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .pcl{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));margin-bottom:18px}
 .pcl .pc{background:var(--card)}
 
+/* Streamlined header and top tab bar: one slim row, no pill; Your data is a quiet cloud icon whose dot shows sync status */
+.hdb{background:transparent;border:0}
+.hd{padding-block:8px;gap:8px}
+.brand{gap:9px}
+.brand svg{width:30px;height:30px}
+.brand h1{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.dbtn{position:relative;width:44px;height:44px;flex:none;border:0;border-radius:999px;background:none;color:var(--mut);display:grid;place-items:center;padding:0}
+.dbtn:hover{background:color-mix(in srgb,var(--soft) 70%,transparent);color:var(--ink)}
+.dbtn svg{width:24px;height:24px}
+.dbtn i{position:absolute;right:9px;bottom:11px;width:8px;height:8px;border-radius:50%;background:var(--line);box-shadow:0 0 0 2px var(--bg)}
+.dbtn.ok i{background:var(--co)}.dbtn.lo i{background:var(--gold)}
+@media(min-width:700px){
+.tabs{background:transparent;border:0}
+.tabs .wrap{padding:2px max(4vw,14px) 8px;gap:2px}
+.tab{min-height:40px;padding:0 14px;font-size:14px;font-weight:600}
+.tab svg{width:17px;height:17px}
+.tab:hover{background:none;color:var(--ink)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tab[aria-selected=true] svg{color:var(--bg)}}
+
 /* recipe badges and cuisine tags */
 .rbadge{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:color-mix(in srgb,var(--ink) 78%,transparent);background:linear-gradient(140deg,color-mix(in srgb,var(--ba) 55%,var(--bg)),color-mix(in srgb,var(--bb) 45%,var(--bg)))}
 .rbadge svg{width:20px;height:20px}
@@ -417,8 +437,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 <body>
 
 <div class="hdb"><header class="wrap hd" style="padding-inline:max(4vw,14px)">
-  <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><filter id="lgb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter><filter id="lgn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><clipPath id="lgc"><rect width="64" height="64" rx="15"/></clipPath></defs><g clip-path="url(#lgc)"><rect width="64" height="64" fill="#F1EBDF"/><g filter="url(#lgb)"><circle cx="16" cy="14" r="20" fill="#9CC28E"/><circle cx="50" cy="20" r="16" fill="#F4D56E"/><circle cx="46" cy="52" r="20" fill="#F29E7E"/><circle cx="12" cy="54" r="16" fill="#A2B3F0"/><circle cx="32" cy="34" r="10" fill="#CFE6D4"/></g><rect width="64" height="64" filter="url(#lgn)" opacity=".2" style="mix-blend-mode:multiply"/></g><g transform="translate(32 34) scale(1.05) translate(-32 -34)"><polygon points="15,33 32,17 32,33" fill="#fff"/><polygon points="32,17 49,33 32,33" fill="#fff" fill-opacity=".64"/><polygon points="18,33 32,33 32,51 18,51" fill="#fff" fill-opacity=".8"/><polygon points="32,33 46,33 46,51 32,51" fill="#fff"/><rect x="28.5" y="41" width="7" height="10" rx="1.2" fill="#3F5D44" fill-opacity=".85"/></g></svg><div><h1>Household <span>HQ</span></h1><div id="sync" class="sync"><i></i><span>Connecting…</span></div></div></div>
-  <button class="btn dbtn" data-act="data">Your data</button>
+  <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><filter id="lgb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter><filter id="lgn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><clipPath id="lgc"><rect width="64" height="64" rx="15"/></clipPath></defs><g clip-path="url(#lgc)"><rect width="64" height="64" fill="#F1EBDF"/><g filter="url(#lgb)"><circle cx="16" cy="14" r="20" fill="#9CC28E"/><circle cx="50" cy="20" r="16" fill="#F4D56E"/><circle cx="46" cy="52" r="20" fill="#F29E7E"/><circle cx="12" cy="54" r="16" fill="#A2B3F0"/><circle cx="32" cy="34" r="10" fill="#CFE6D4"/></g><rect width="64" height="64" filter="url(#lgn)" opacity=".2" style="mix-blend-mode:multiply"/></g><g transform="translate(32 34) scale(1.05) translate(-32 -34)"><polygon points="15,33 32,17 32,33" fill="#fff"/><polygon points="32,17 49,33 32,33" fill="#fff" fill-opacity=".64"/><polygon points="18,33 32,33 32,51 18,51" fill="#fff" fill-opacity=".8"/><polygon points="32,33 46,33 46,51 32,51" fill="#fff"/><rect x="28.5" y="41" width="7" height="10" rx="1.2" fill="#3F5D44" fill-opacity=".85"/></g></svg><h1>Household <span>HQ</span></h1></div>
+  <button id="sync" class="dbtn" data-act="data" aria-label="Your data: connecting" title="Your data: connecting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/></svg><i></i></button>
 </header></div>
 <nav class="tabs" role="tablist"><div class="wrap">
   <button class="tab" role="tab" data-act="tab" data-t="plan" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Plan</span></button>
@@ -491,7 +511,7 @@ const today0=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
 const daysTo=k=>{const d=pk(k);return d?Math.round((d-today0())/864e5):9999};
 const dueSoon=n=>Object.values(T).filter(t=>daysTo(t.next)<=n).sort((a,b)=>daysTo(a.next)-daysTo(b.next));
 const dueLab=k=>{const n=daysTo(k);return n===9999?'No date set':n<0?`${-n} day${n===-1?'':'s'} overdue`:n===0?'Due today':n===1?'Due tomorrow':n<=30?`Due in ${n} days`:'Due '+fmt(pk(k),{month:'short',day:'numeric',year:'numeric'})};
-function setSync(){const el=$('#sync');el.className='sync'+(mode==='db'?' ok':'');el.lastChild.textContent=mode==='db'?'Synced across your devices':mode==='local'?'Saved in this browser only':'Connecting…'}
+function setSync(){const el=$('#sync'),t='Your data: '+(mode==='db'?'synced across your devices':mode==='local'?'saved in this browser only':'connecting');el.className='dbtn'+(mode==='db'?' ok':mode==='local'?' lo':'');el.setAttribute('aria-label',t);el.title=t}
 
 /* derived */
 function cooking(){const ids=[];for(const v of Object.values(week().slots))if(v&&!v.startsWith('lo:')&&R[v]&&!ids.includes(v))ids.push(v);return ids}
