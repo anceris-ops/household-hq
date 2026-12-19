@@ -429,6 +429,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .vhd{display:flex;gap:14px;align-items:center;margin-bottom:10px;padding-right:44px}
 .vhd h2{padding-right:0!important;margin-bottom:2px!important}
 .vhd .rcat{margin:0}
+/* recipe photos: the badge stays underneath, so a photo that fails to load falls back to it */
+.rbadge.ph{position:relative;overflow:hidden;width:64px;height:80px;border-radius:16px}
+.rbadge.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vimg{margin:2px 0 12px;border-radius:var(--rs);overflow:hidden;aspect-ratio:4/3;max-height:46vh;background:var(--s1)}
+.vimg img{display:block;width:100%;height:100%;object-fit:cover}
+.ephoto{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.ephoto .rbadge.ph{width:72px;height:90px}
+.ephoto .btns{display:flex;gap:6px;flex-wrap:wrap}
+.ephoto input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
 .tg .cu{background:color-mix(in srgb,var(--g4) 30%,var(--bg));color:var(--ink)}
 .revbar .acts{margin-top:10px}
 </style>
@@ -469,7 +478,7 @@ const defList=()=>({checked:{},have:{},staples:['salt','black pepper'],extras:[]
 let T={},P={},selDay=null,aisT={},stF='';
 const STAGES=['Ideas','Quoting','Scheduled','In progress','Done'];
 const AREAS=['Exterior','Interior','Systems','Yard & garden','Safety'];
-let R={},PLAN={weeks:{}},LIST=defList(),mode='loading',db=null,sample=null,tab='plan',rq='',tagF='',imgs=[];
+let R={},PLAN={weeks:{}},LIST=defList(),mode='loading',db=null,sample=null,assets=null,tab='plan',rq='',tagF='',imgs=[];
 const clone=o=>JSON.parse(JSON.stringify(o));
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
@@ -577,7 +586,8 @@ const CI={'Breakfast & brunch':['<circle cx="12" cy="14" r="4"/><path d="M12 4v2
 'Baking & desserts':['<path d="M6 13h12l-1.5 7h-9z"/><path d="M6 13a6 6 0 0 1 12 0"/><path d="M12 4v3"/>','g3','g2'],
 'Drinks':['<path d="M7 4h10l-1.5 15a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2z"/><path d="M7.5 9h9"/>','g4','g1']};
 const CI0=['<path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 10h20M9 6h6"/>','g1','g4'];
-const badge=(r,big)=>{const c=CI[r.category]||CI0;return`<span class="rbadge${big?' big':''}" style="--ba:var(--${c[1]});--bb:var(--${c[2]})" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${c[0]}</svg></span>`};
+const imgSrc=r=>{const i=r&&r.image;return isObj(i)&&typeof i.asset==='string'&&/^[\w.-]{1,200}$/.test(i.asset)?'/_blob/'+i.asset:''};
+const badge=(r,big,noImg)=>{const c=CI[r.category]||CI0,src=noImg?'':imgSrc(r);return`<span class="rbadge${big?' big':''}${src?' ph':''}" style="--ba:var(--${c[1]});--bb:var(--${c[2]})" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${c[0]}</svg>${src?`<img src="${esc(src)}" alt="" loading="lazy" decoding="async">`:''}</span>`};
 const RSTAT=[['needs-review','Needs review'],['incomplete','Incomplete'],['ready','Ready']];
 const NATURE=['warming','neutral','cooling'],CONF=['low','medium','high'];
 const arr=v=>Array.isArray(v)?v:[];
@@ -689,7 +699,8 @@ const sfItem=f=>`<li><b>${esc(f.name)}</b>${f.role?' · '+esc(f.role):''}${f.con
 function sView(id){const r=R[id];if(!r)return;const st=stOf(r),tl=timeLine(r),w=r.warnings||[];
 const sec=(t,v)=>v?`<h3>${t}</h3><p class="pre">${esc(v)}</p>`:'';
 const meta=[r.servings?'Serves '+esc(nice(r.servings)):'',esc(tl),(r.equipment||[]).length?'Equipment: '+esc(r.equipment.join(', ')):''].filter(Boolean).join(' · ');
-open(`<div class="vhd">${badge(r,1)}<div><h2>${esc(r.title)}</h2>${r.category?`<p class="rcat">${esc(r.category)}</p>`:''}</div></div><button class="btn sm favt${r.fav?' on':''}" data-act="fav" data-id="${esc(id)}" data-v="1" aria-pressed="${!!r.fav}">${r.fav?'★ Favorite':'☆ Mark as favorite'}</button>
+const src=imgSrc(r);
+open(`<div class="vhd">${src?'':badge(r,1)}<div><h2>${esc(r.title)}</h2>${r.category?`<p class="rcat">${esc(r.category)}</p>`:''}</div></div>${src?`<div class="vimg"><img src="${esc(src)}" alt="${esc(r.title)}" decoding="async"></div>`:''}<button class="btn sm favt${r.fav?' on':''}" data-act="fav" data-id="${esc(id)}" data-v="1" aria-pressed="${!!r.fav}">${r.fav?'★ Favorite':'☆ Mark as favorite'}</button>
 ${st!=='ready'?`<div class="warn revbar"><b>${stLab(st)}.</b>${w.length?`<ul class="wl">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:' Check this recipe before cooking from it.'}<p class="mut" style="margin:8px 0 0">Check it against your screenshot or video. Fix anything with Edit, or mark it ready if it looks right.</p><div class="acts"><button class="btn p" data-act="approve" data-id="${esc(id)}">Looks good, mark ready</button><button class="btn" data-act="edit" data-id="${esc(id)}">Edit</button></div></div>`:''}
 <div class="tg" style="margin-top:8px">${(r.cuisines||[]).map(c=>`<span class="cu">${esc(c)}</span>`).join('')}${(r.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}${(r.keywords||[]).map(k=>`<span class="kw">${esc(k)}</span>`).join('')}</div>
 ${meta?`<p class="mut">${meta}</p>`:''}<h3>Ingredients</h3>${ingList(r)}<h3>Method</h3>${(r.steps||[]).length?`<ol class="st">${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:'<p class="mut">No method saved yet.</p>'}
@@ -743,10 +754,17 @@ let draft=null;
 const irow=(g,k)=>`<div class="ir${g.unsure?' uns':''}"${k!=null?` data-k="${k}"`:''}><input class="q" aria-label="Amount" value="${g.qty!=null?esc(nice(g.qty)):''}" placeholder="Qty"><select class="u" aria-label="Unit">${UNITS.map(u=>`<option value="${u}"${u===g.unit?' selected':''}>${u||'—'}</option>`).join('')}</select><input class="i" aria-label="Item" value="${esc(g.item)}" placeholder="Item"><input class="n" aria-label="Note" value="${esc(g.note)}" placeholder="Note (diced…)"><select class="a" aria-label="Aisle">${AISLES.map(a=>`<option${a===g.aisle?' selected':''}>${a}</option>`).join('')}</select><button class="rm" data-act="rmrow" aria-label="Remove ingredient">×</button><div class="x"><input class="g" aria-label="Ingredient group" value="${esc(g.group||'')}" placeholder="Group (e.g. Sauce)"><label class="ck2"><input type="checkbox" class="o"${g.optional?' checked':''}>Optional</label><label class="ck2"><input type="checkbox" class="un"${g.unsure?' checked':''}>Check</label></div></div>`;
 const fld=(id,lab,val,ph,extra)=>`<div class="fld"><label for="${id}">${lab}</label><input id="${id}" value="${esc(val??'')}"${ph?` placeholder="${esc(ph)}"`:''}${extra||''}></div>`;
 const tfld=(id,lab,val,ph,rows)=>`<div class="fld"><label for="${id}">${lab}</label><textarea id="${id}" rows="${rows||3}"${ph?` placeholder="${esc(ph)}"`:''}>${esc(val||'')}</textarea></div>`;
+const photoEd=r=>{const src=imgSrc(r);return`${badge(r,1)}<div><p class="lab" style="margin:0 0 6px">Photo</p><div class="btns">${assets?`<label class="btn sm" for="ephf">${src?'Change photo':'Add photo'}</label><input id="ephf" type="file" accept="image/*">`:''}${src?`<button class="btn sm" data-act="rmphoto">Remove</button>`:''}</div>${assets||src?'':'<p class="mut" style="margin:0;font-size:14px">Photos can be added by the app’s editors.</p>'}<p id="ephs" class="stat" role="status"></p></div>`};
+/* Shrinks a photo to at most 1000px on its long side before upload. */
+async function shrinkPhoto(file){const url=URL.createObjectURL(file);try{const im=new Image();im.src=url;await im.decode();const s=Math.min(1,1000/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise(res=>c.toBlob(res,'image/jpeg',.82))}finally{URL.revokeObjectURL(url)}}
+async function setPhoto(file){const st=$('#ephs');if(!assets||!draft||!file)return;st.textContent='Uploading…';
+try{const blob=await shrinkPhoto(file);if(!blob)throw new Error('read');const a=await assets.upload(blob);if(!draft)return;draft.image={asset:a.id,source:{name:'added in the app',at:Date.now()}};$('#ephoto').innerHTML=photoEd(draft);$('#ephs').textContent='Photo added. Save the recipe to keep it.'}
+catch(e){st.textContent=e&&e.message&&e.code?e.message:'Couldn’t upload that photo. Try another one.'}}
 function sEdit(r,fresh){draft=r;const ing=r.ingredients||[],uns=ing.some(g=>g.unsure),w=r.warnings||[],st=stOf(r),t=r.tcmNotes||{},hasN=r.notes||r.substitutions||r.storageNotes||r.reheatingNotes||r.nutritionNotes;
 const opt=(list,cur)=>list.map(([v,l])=>`<option value="${v}"${v===cur?' selected':''}>${l}</option>`).join('');
 open(`<h2>${fresh?'Check the recipe':'Edit recipe'}</h2>${uns||w.length?`<div class="warn">${uns?'<b>Check the highlighted lines.</b> They were inferred or hard to read. Untick “Check” once a line is right. ':''}${w.length?'Review notes are at the bottom.':''}</div>`:''}
 ${fld('et','Title',r.title)}
+<div class="ephoto" id="ephoto">${photoEd(r)}</div>
 <div class="row2"><div class="fld"><label for="ecat">Category</label><input id="ecat" list="catl" value="${esc(r.category||'')}" placeholder="Choose or type a new one"><datalist id="catl">${allCats().map(c=>`<option value="${esc(c)}"></option>`).join('')}</datalist></div>${fld('es','Servings',r.servings!=null?nice(r.servings):'','',' inputmode="decimal"')}</div>
 <p class="lab">Cuisine and style</p><div class="chips cuch" id="ecu">${uniq(CUISINES.concat(r.cuisines||[])).map(c=>`<button class="chip" data-act="etag" data-t="${esc(c)}" aria-pressed="${(r.cuisines||[]).includes(c)}">${esc(c)}</button>`).join('')}</div>
 ${fld('ekw','Keywords',(r.keywords||[]).join(', '),'Main ingredient, method, season')}
@@ -936,6 +954,7 @@ case'etag':b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'
 case'addrow':$('#erows').insertAdjacentHTML('beforeend',irow({qty:null,unit:'',item:'',note:'',aisle:'Produce'},null));$('#erows').lastElementChild.querySelector('.q').focus();break;
 case'rmrow':b.closest('.ir').remove();break;
 case'save':saveDraft();break;
+case'rmphoto':if(draft){delete draft.image;$('#ephoto').innerHTML=photoEd(draft)}break;
 case'approve':{const r=R[id];if(r){saveRecipe(normRecipe(Object.assign({},r,{reviewStatus:'ready',reviewedAt:Date.now(),ingredients:(r.ingredients||[]).map(g=>{const o=Object.assign({},g);delete o.unsure;return o})})));render();sView(id);toast('Marked ready')}break}
 case'fav':{const r=R[id];if(r){const n=Object.assign({},r,{fav:!r.fav});saveRecipe(n);render();if(b.dataset.v)sView(id);toast(n.fav?'Added to favorites':'Removed from favorites')}break}
 case'newtask':sTask(null);break;
@@ -960,18 +979,22 @@ document.addEventListener('submit',e=>{if(e.target.id!=='addx')return;e.preventD
 document.addEventListener('change',e=>{if(e.target.id==='dfile'&&e.target.files[0])readBackup(e.target.files[0])});
 document.addEventListener('change',e=>{const t=e.target;
 if(t.id==='rfile'&&t.files[0])readRecipeFile(t.files[0]);
+if(t.id==='ephf'&&t.files[0]){setPhoto(t.files[0]);t.value=''}
 if(t.id==='catf'){catF=t.value;render()}
 if(t.id==='kwf'){kwF=t.value;render()}
 if(t.id==='cuf'){cuF=t.value;render()}
 if(t.name==='rsame'||t.name==='rdup'){const n=rCount(),g=$('#rgo');if(g)g.textContent=`Add ${n} recipe${n===1?'':'s'}`}
 if(t.classList&&t.classList.contains('un'))t.closest('.ir').classList.toggle('uns',t.checked)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sh.hidden)close()});
+/* A photo that can't load leaves the category badge (cards) or nothing (recipe view) in its place. */
+document.addEventListener('error',e=>{const t=e.target;if(!(t instanceof HTMLImageElement))return;const v=t.closest('.vimg'),b=t.closest('.rbadge.ph');if(v)v.remove();else if(b){b.classList.remove('ph');t.remove()}},true);
 
 /* boot */
 render();
 (async()=>{
  if(!(window.claude&&claude.use)){mode='local';lsLoad();render();try{if(navigator.storage&&navigator.storage.persist)kept=await navigator.storage.persisted()||await navigator.storage.persist()}catch(e){}return}
  try{sample=await claude.use('sample')}catch(e){sample=null}
+ try{assets=await claude.use('assets')}catch(e){assets=null}
 })();
 (async()=>{
  if(!(window.claude&&claude.use))return;
