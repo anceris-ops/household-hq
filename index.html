@@ -473,6 +473,9 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .tk.od .tb small{color:var(--pk);font-weight:500}
 details.lat{margin-top:0;background:none;padding:0 4px}
 .pick{display:grid;gap:8px}
+.sthd{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}.sthd .note{flex:1}.sthd .ib{flex:none;font-size:22px}
+.curm{background:var(--soft);border-radius:var(--rs);padding:12px 16px;margin:4px 0 14px}.curm .lab{margin:0;color:var(--mut)}.curm .cmt{margin:2px 0 0;font-weight:600;font-size:16px}.curm .cmt small{font-weight:400;color:var(--mut);margin-left:6px}.curm .acts{margin-top:8px}
+.back{margin:-4px 0 8px}
 .pick .btn{justify-content:flex-start;min-height:56px;border-radius:18px;padding:10px 18px;text-align:left;flex-direction:column;align-items:flex-start;gap:0}
 .pick .btn small{font-weight:400;color:var(--mut);font-size:13px}
 /* Flat oatmeal ground (no background bloom or grain) and one shared header gradient on every tab */
@@ -564,6 +567,11 @@ function setSync(){const el=$('#sync'),t='Your data: '+(mode==='db'?'synced acro
 function cooking(){const ids=[];for(const v of Object.values(week().slots))if(v&&!v.startsWith('lo:')&&R[v]&&!ids.includes(v))ids.push(v);return ids}
 function groceries(){const w=week(),m={};for(const id of cooking()){const r=R[id],mult=(w.batch||{})[id]??1;for(const g of r.ingredients||[]){const item=String(g.item||'').trim().toLowerCase();if(!item)continue;const u=String(g.unit||'').toLowerCase(),f=FAM[u],fam=f?f[0]:u,key=item+'|'+fam;const e=m[key]||(m[key]={key,item,fam,unit:u,base:0,some:false,aisle:AISLES.includes(g.aisle)?g.aisle:'Other',from:[]});if(g.qty==null||isNaN(g.qty))e.some=true;else e.base+=g.qty*mult*(f?f[1]:1);if(!e.from.includes(r.title))e.from.push(r.title)}}return Object.values(m).sort((a,b)=>a.item.localeCompare(b.item))}
 
+/* A staple covers an ingredient when the names match, or the ingredient ends with it ("kosher salt" for "salt"), plurals included. */
+const normI=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+function isStaple(item,st){const it=normI(item);return(st||[]).some(s=>{s=normI(s);if(!s)return false;return it===s||it===s+'s'||it===s+'es'||it.endsWith(' '+s)||it.endsWith(' '+s+'s')||it.endsWith(' '+s+'es')})}
+let stOpen=false;
+
 /* render */
 function render(){const a=document.activeElement,aid=a&&a.id,pos=a&&a.selectionStart;
 document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
@@ -573,7 +581,7 @@ $('#main').innerHTML=tab==='plan'?vPlan():tab==='groceries'?vList():tab==='house
 if(aid){const n=document.getElementById(aid);if(n&&n!==a){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}}
 
 const ckRow=(id,w)=>{const r=R[id],m=(w.batch||{})[id]??1;return`<div class="ck"><span>${esc(r.title)}</span><select data-batch="${id}" aria-label="Batch size">${[.5,1,2,3].map(x=>`<option value="${x}"${x===m?' selected':''}>${x===.5?'½':x}× batch</option>`).join('')}</select><small>${r.servings?nice(r.servings*m)+' servings':''}</small></div>`};
-function gCount(){const all=groceries(),st=LIST.staples||[],need=all.filter(e=>!st.includes(e.item)&&!LIST.have[e.key]),ex=LIST.extras||[];
+function gCount(){const all=groceries(),st=LIST.staples||[],need=all.filter(e=>!isStaple(e.item,st)&&!LIST.have[e.key]),ex=LIST.extras||[];
 const chk=need.filter(e=>LIST.checked[e.key]).length+ex.filter(x=>x.checked).length;return{tot:need.length+ex.length,chk}}
 function vPlan(){const w=week(),today=dkey(new Date()),ck=cooking(),cur=dkey(ws)===dkey(startOf(new Date()));
 let si=selDay;if(si==null){si=0;for(let i=0;i<7;i++)if(dkey(addD(ws,i))===today)si=i}
@@ -599,7 +607,7 @@ function guessAisle(t){const q=String(t||'').trim().toLowerCase();if(!q)return'O
 for(const r of Object.values(R))for(const g of r.ingredients||[]){const it=String(g.item||'').toLowerCase();if(it&&(it===q||q.includes(it)||it.includes(q))&&AISLES.includes(g.aisle))c[g.aisle]=(c[g.aisle]||0)+(it===q?3:1)}
 const b=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];return b||'Other'}
 function vList(){const all=groceries(),st=LIST.staples||[],need=[],have=[],stp=[];
-for(const e of all){if(st.includes(e.item))stp.push(e);else if(LIST.have[e.key])have.push(e);else need.push(e)}
+for(const e of all){if(isStaple(e.item,st))stp.push(e);else if(LIST.have[e.key])have.push(e);else need.push(e)}
 const ex=LIST.extras||[],chk=need.filter(e=>LIST.checked[e.key]).length+ex.filter(x=>x.checked).length,tot=need.length+ex.length;
 const C=2*Math.PI*26,pct=tot?chk/tot:0,nck=cooking().length;
 let h=`<section class="hero hg"><div class="hhd"><h2>Groceries</h2><button class="ib" data-act="gmore" aria-label="List options: export PDF, copy, clear checked">⋯</button></div><div class="gsum"><svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><circle cx="32" cy="32" r="26" class="rt"></circle><circle cx="32" cy="32" r="26" class="rf" stroke-dasharray="${(pct*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"></circle></svg><p><b>${tot-chk} to buy</b>${chk} in the cart · ${nck} recipe${nck===1?'':'s'}</p></div></section>`;
@@ -611,7 +619,7 @@ h+=`<section class="aisle"><button class="ahd${n?'':' done'}" data-act="ais" dat
 if(op)h+=items.map(e=>{const on=LIST.checked[e.key];return`<div class="gi${on?' on':''}"><button class="cb" data-act="chk" data-k="${esc(e.key)}" aria-label="${on?'Uncheck':'Check'} ${esc(e.item)}" aria-pressed="${!!on}">${on?'✓':''}</button><div class="tx"><span class="q">${esc(qtyOf(e))}</span> ${esc(e.item)}</div><button class="more" data-act="gitem" data-k="${esc(e.key)}" aria-label="More for ${esc(e.item)}">⋯</button></div>`}).join('')+xs.map(x=>`<div class="gi${x.checked?' on':''}"><button class="cb" data-act="xchk" data-id="${esc(x.id)}" aria-label="${x.checked?'Uncheck':'Check'} ${esc(x.text)}" aria-pressed="${!!x.checked}">${x.checked?'✓':''}</button><div class="tx">${esc(x.text)}</div><button class="more" data-act="xitem" data-id="${esc(x.id)}" aria-label="More for ${esc(x.text)}">⋯</button></div>`).join('');
 h+='</section>'}
 if(have.length)h+=`<details><summary>Already have (${have.length})</summary>${have.map(e=>`<div class="gi"><div class="tx"><span class="q">${esc(qtyOf(e))}</span> ${esc(e.item)}</div><div class="ex"><button class="btn sm" data-act="need" data-k="${esc(e.key)}">Need it</button><button class="btn sm" data-act="staple" data-i="${esc(e.item)}">Always have</button></div></div>`).join('')}</details>`;
-h+=`<details><summary>Pantry staples, skipped automatically (${st.length})</summary><p class="note">Items you always keep in stock. ${stp.length?'This week they cover: '+esc(stp.map(e=>e.item).join(', '))+'.':''}</p>${st.map(s=>`<div class="gi"><div class="tx">${esc(s)}</div><div class="ex"><button class="btn sm" data-act="unstaple" data-i="${esc(s)}">Remove</button></div></div>`).join('')}</details>`;
+h+=`<details id="stdet"${stOpen?' open':''}><summary>Pantry staples, skipped automatically (${st.length})</summary><div class="sthd"><p class="note">Items you always keep in stock. ${stp.length?'This week they cover: '+esc(stp.map(e=>e.item).join(', '))+'.':''}</p><button class="ib" data-act="addstaple" aria-label="Add a pantry staple">+</button></div>${st.map(s=>`<div class="gi"><div class="tx">${esc(s)}</div><div class="ex"><button class="btn sm" data-act="unstaple" data-i="${esc(s)}">Remove</button></div></div>`).join('')}</details>`;
 return h}
 function sGItem(k){const e=groceries().find(x=>x.key===k);if(!e)return;
 open(`<h2>${esc(e.item)}</h2><p class="mut" style="margin-top:0">${esc(qtyOf(e))}${e.from.length?' · for '+esc(e.from.join(', ')):''} · ${esc(e.aisle)}</p><div class="pick"><button class="btn" data-act="have" data-k="${esc(k)}">Already have it<small>Skip it this week</small></button><button class="btn" data-act="staple" data-i="${esc(e.item)}">Always have it<small>Add to pantry staples and skip it every week</small></button><button class="btn" data-act="close">Cancel</button></div>`)}
@@ -738,13 +746,28 @@ const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){retu
 
 /* sheets */
 const sh=$('#sheet');
-function open(h){$('#shb').innerHTML=h;sh.hidden=false;const f=sh.querySelector('input,textarea,select,.btn');}
+function open(h){$('#shb').innerHTML=h;sh.hidden=false;sh.querySelector('.shc').scrollTop=0;const f=sh.querySelector('input,textarea,select,.btn');}
 function close(){sh.hidden=true;$('#shb').innerHTML='';imgs=[]}
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)}
 
+function sStaple(){const st=LIST.staples||[],seen=new Set(),names=[];
+for(const r of Object.values(R))for(const g of r.ingredients||[]){const it=normI(g.item);if(it&&!seen.has(it)&&!isStaple(it,st)){seen.add(it);names.push(it)}}
+names.sort();
+open(`<h2>Add a pantry staple</h2><p class="mut" style="margin-top:0">Something you always keep in stock. It's left off the grocery list whenever a recipe needs it.</p><form class="addx" id="stadd"><input id="sttext" list="stnames" placeholder="e.g. olive oil" aria-label="Pantry staple" autocomplete="off"><button class="btn p">Add</button></form><datalist id="stnames">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><p class="note">“Salt” also covers kosher salt and sea salt. Start typing to pick an ingredient name from your recipes.</p><p class="note" id="ststat" role="status"></p><div class="acts"><button class="btn" data-act="close">Done</button></div>`);$('#sttext').focus()}
+function addStaple(t){const v=normI(t);if(!v)return false;LIST.staples=LIST.staples||[];if(LIST.staples.some(s=>normI(s)===v))return false;LIST.staples.push(v);saveList();stOpen=true;render();return true}
+
 function sSlot(k){const[i,m]=k.split('-'),lab=MEALS.find(x=>x[0]===m),cur=week().slots[k],ck=cooking(),tagW=lab[2];
 const list=Object.values(R).sort((a,b)=>(!!b.fav-!!a.fav)||((b.tags||[]).includes(tagW))-((a.tags||[]).includes(tagW))||a.title.localeCompare(b.title));
-open(`<h2>${DAYS[i]}, ${fmt(addD(ws,+i))} · ${lab[1]}</h2>${ck.length?`<p class="lab">Leftovers from this week</p><div class="chips">${ck.map(id=>`<button class="chip" data-act="pick" data-k="${k}" data-v="lo:${esc(id)}" aria-pressed="${cur==='lo:'+id}">↻ ${esc(R[id].title)}</button>`).join('')}</div>`:''}<p class="lab">Cook a recipe</p>${list.length?`<div class="rgrid">${list.map(r=>`<button class="rc" data-act="pick" data-k="${k}" data-v="${esc(r.id)}" style="min-height:0${cur===r.id?';border-color:var(--co)':''}"><strong>${r.fav?'<span class="favs" aria-label="Favorite">★</span> ':''}${esc(r.title)}</strong><div class="tg">${(r.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></button>`).join('')}</div>`:'<p class="mut">No recipes yet. Import one in the Recipes tab.</p>'}<div class="acts">${cur?`<button class="btn" data-act="pick" data-k="${k}" data-v="">Clear this slot</button>`:''}<button class="btn" data-act="close">Cancel</button></div>`)}
+const lo=cur&&cur.startsWith('lo:'),cr=cur&&R[lo?cur.slice(3):cur];
+open(`<h2>${DAYS[i]}, ${fmt(addD(ws,+i))} · ${lab[1]}</h2>${cur?`<div class="curm"><p class="lab">Planned</p><p class="cmt">${cr?(lo?'↻ ':'')+esc(cr.title)+(lo?' <small>Leftovers</small>':''):'A recipe that was deleted'}</p><div class="acts">${cr&&!lo?`<button class="btn sm" data-act="peek" data-k="${k}" data-id="${esc(cr.id)}" data-cur="1">View recipe</button>`:''}<button class="btn sm" data-act="pick" data-k="${k}" data-v="">Remove from ${esc(lab[1].toLowerCase())}</button></div></div>`:''}${ck.length?`<p class="lab">Leftovers from this week</p><div class="chips">${ck.map(id=>`<button class="chip" data-act="pick" data-k="${k}" data-v="lo:${esc(id)}" aria-pressed="${cur==='lo:'+id}">↻ ${esc(R[id].title)}</button>`).join('')}</div>`:''}<p class="lab">Cook a recipe</p>${list.length?`<div class="rgrid">${list.map(r=>`<button class="rc" data-act="peek" data-k="${k}" data-id="${esc(r.id)}" style="min-height:0${cur===r.id?';border-color:var(--co)':''}"><strong>${r.fav?'<span class="favs" aria-label="Favorite">★</span> ':''}${esc(r.title)}</strong><div class="tg">${(r.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></button>`).join('')}</div>`:'<p class="mut">No recipes yet. Import one in the Recipes tab.</p>'}<div class="acts"><button class="btn" data-act="close">Cancel</button></div>`)}
+/* Preview a recipe before it goes into a meal slot. */
+function sPeek(k,id,isCur){const r=R[id];if(!r)return;const[i,m]=k.split('-'),lab=MEALS.find(x=>x[0]===m),src=imgSrc(r),tl=timeLine(r);
+const meta=[r.servings?'Serves '+esc(nice(r.servings)):'',esc(tl)].filter(Boolean).join(' · ');
+const when=`${DAYS[i]} ${lab[1].toLowerCase()}`;
+open(`<button class="btn sm back" data-act="slot" data-k="${k}">‹ Back</button><div class="vhd">${src?'':badge(r,1)}<div><h2>${esc(r.title)}</h2>${r.category?`<p class="rcat">${esc(r.category)}</p>`:''}</div></div>${src?`<div class="vimg"><img src="${esc(src)}" alt="${esc(r.title)}" decoding="async"></div>`:''}${meta?`<p class="mut">${meta}</p>`:''}
+<div class="acts">${isCur?`<button class="btn" data-act="pick" data-k="${k}" data-v="">Remove from ${esc(when)}</button>`:`<button class="btn p" data-act="pick" data-k="${k}" data-v="${esc(id)}">Add to ${esc(when)}</button>`}</div>
+<h3>Ingredients</h3>${ingList(r)}<h3>Method</h3>${(r.steps||[]).length?`<ol class="steps">${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:'<p class="mut">No method saved yet.</p>'}${r.notes?`<h3>Notes</h3><p class="pre">${esc(r.notes)}</p>`:''}
+<div class="acts">${isCur?'':`<button class="btn p" data-act="pick" data-k="${k}" data-v="${esc(id)}">Add to ${esc(when)}</button>`}<button class="btn" data-act="slot" data-k="${k}">Back to recipes</button></div>`)}
 
 function ingList(r){const groups=[];for(const g of r.ingredients||[]){const k=g.group||'';let G=groups.find(x=>x.k===k);if(!G)groups.push(G={k,items:[]});G.items.push(g)}
 return groups.map(G=>`${G.k?`<h4 class="ig">${esc(G.k)}</h4>`:''}<ul class="ing">${G.items.map(g=>`<li>${esc(ingTx(g))}${g.optional?' <span class="mut">(optional)</span>':''}${g.unsure?' <span class="chk">check</span>':''}</li>`).join('')}</ul>`).join('')||'<p class="mut">No ingredients saved yet.</p>'}
@@ -897,7 +920,7 @@ rpend=null;close();tab='recipes';render();toast(n||u?[n?`${n} added`:'',u?`${u} 
 function sPrep(){const w=week(),ck=cooking();
 open(`<h2>Saturday prep</h2><p class="mut" style="margin-top:0">For the week of ${fmt(ws)}. Prep day is Saturday, ${fmt(addD(ws,-1))}.</p><div class="pr">${ck.map(id=>{const r=R[id],m=(w.batch||{})[id]??1;return`<h3>${esc(r.title)}${m!==1?` · ${m===.5?'½':m}× batch`:''}</h3><ul class="ing">${(r.ingredients||[]).map(g=>`<li>${esc(ingTx(g,m))}</li>`).join('')}</ul><ol class="steps">${(r.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`}).join('')}</div>`)}
 
-function listText(){const st=LIST.staples||[],need=groceries().filter(e=>!st.includes(e.item)&&!LIST.have[e.key]&&!LIST.checked[e.key]),ex=(LIST.extras||[]).filter(x=>!x.checked);let t=`Groceries, week of ${fmt(ws)}\n`;for(const a of AISLES){const it=need.filter(e=>e.aisle===a).map(e=>`- ${qtyOf(e)} ${e.item}`.replace('-  ','- ')),xs=ex.filter(x=>(x.aisle||'Other')===a).map(x=>'- '+x.text);if(it.length||xs.length)t+=`\n${a}\n${it.concat(xs).join('\n')}\n`}return t}
+function listText(){const st=LIST.staples||[],need=groceries().filter(e=>!isStaple(e.item,st)&&!LIST.have[e.key]&&!LIST.checked[e.key]),ex=(LIST.extras||[]).filter(x=>!x.checked);let t=`Groceries, week of ${fmt(ws)}\n`;for(const a of AISLES){const it=need.filter(e=>e.aisle===a).map(e=>`- ${qtyOf(e)} ${e.item}`.replace('-  ','- ')),xs=ex.filter(x=>(x.aisle||'Other')===a).map(x=>'- '+x.text);if(it.length||xs.length)t+=`\n${a}\n${it.concat(xs).join('\n')}\n`}return t}
 
 /* printable PDF */
 let jsp=null;
@@ -908,7 +931,7 @@ let dl=null;try{dl=window.claude?await claude.use('downloads'):null}catch(e){}
 btn.disabled=true;btn.textContent='Preparing…';
 try{const{jsPDF}=await loadPdf(),doc=new jsPDF({unit:'pt',format:'letter'});
 const W=612,H=792,M=46,G=26,CW=(W-2*M-G)/2,BOT=H-M-14,SAGE=[77,110,82],BRN=[22,24,26],ROSE=[77,110,82],MUT=[100,107,116],LN=[227,230,227];
-const st=LIST.staples||[],need=groceries().filter(e=>!st.includes(e.item)&&!LIST.have[e.key]&&!LIST.checked[e.key]),ex=(LIST.extras||[]).filter(x=>!x.checked);
+const st=LIST.staples||[],need=groceries().filter(e=>!isStaple(e.item,st)&&!LIST.have[e.key]&&!LIST.checked[e.key]),ex=(LIST.extras||[]).filter(x=>!x.checked);
 let page=1,col=0,y=0;
 const head=()=>{doc.setFont('helvetica','bold');doc.setFontSize(26);doc.setTextColor(...BRN);doc.text('Grocery list',M,M+16);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...MUT);doc.text(pdfTx(`Week of ${fmt(ws)} - ${fmt(addD(ws,6))}`),W-M,M+16,{align:'right'});doc.setDrawColor(...SAGE);doc.setLineWidth(1.5);doc.line(M,M+28,W-M,M+28)};
 const foot=()=>{doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...MUT);doc.text('Household HQ',M,H-M+8);doc.text('Page '+page,W-M,H-M+8,{align:'right'})};
@@ -981,13 +1004,15 @@ case'gmore':sGroc();break;
 case'ais':aisT[b.dataset.a]=b.getAttribute('aria-expanded')!=='true';render();break;
 case'stg':stF=b.dataset.s;render();break;
 case'slot':sSlot(k);break;
-case'pick':{const w=week();if(b.dataset.v)w.slots[k]=b.dataset.v;else delete w.slots[k];savePlan();close();render();break}
+case'pick':{const w=week(),[pi,pm]=k.split('-'),pl=MEALS.find(x=>x[0]===pm)[1].toLowerCase(),v=b.dataset.v,was=w.slots[k];if(v)w.slots[k]=v;else delete w.slots[k];savePlan();close();render();if(!v&&was){const r=R[was.startsWith('lo:')?was.slice(3):was];toast(`${r?r.title:'Meal'} removed from ${DAYS[pi]} ${pl}`)}else if(v&&!v.startsWith('lo:')&&R[v])toast(`Added to ${DAYS[pi]} ${pl}`);break}
+case'peek':sPeek(k,id,!!b.dataset.cur);break;
+case'addstaple':sStaple();break;
 case'prep':sPrep();break;
 case'chk':LIST.checked[k]=!LIST.checked[k];if(!LIST.checked[k])delete LIST.checked[k];saveList();render();break;
 case'have':close();LIST.have[k]=true;delete LIST.checked[k];saveList();render();toast('Moved to “Already have”');break;
 case'need':delete LIST.have[k];saveList();render();break;
-case'staple':{close();const i=b.dataset.i;LIST.staples=LIST.staples||[];if(!LIST.staples.includes(i))LIST.staples.push(i);saveList();render();toast(`${i} added to pantry staples`);break}
-case'unstaple':LIST.staples=(LIST.staples||[]).filter(s=>s!==b.dataset.i);saveList();render();break;
+case'staple':{close();const i=normI(b.dataset.i);LIST.staples=LIST.staples||[];if(!LIST.staples.some(s=>normI(s)===i))LIST.staples.push(i);saveList();render();toast(`${i} added to pantry staples`);break}
+case'unstaple':LIST.staples=(LIST.staples||[]).filter(s=>s!==b.dataset.i);stOpen=true;saveList();render();break;
 case'xchk':{const x=(LIST.extras||[]).find(x=>x.id===id);if(x){x.checked=!x.checked;saveList();render()}break}
 case'xdel':close();LIST.extras=(LIST.extras||[]).filter(x=>x.id!==id);saveList();render();break;
 case'clearchk':close();LIST.checked={};LIST.extras=(LIST.extras||[]).filter(x=>!x.checked);saveList();render();toast('Checked items cleared');break;
@@ -1038,6 +1063,8 @@ document.addEventListener('change',e=>{const t=e.target;
 if(t.dataset.batch){const w=week();w.batch=w.batch||{};w.batch[t.dataset.batch]=+t.value;savePlan();render();if(t.closest('#shb'))sCook()}
 if(t.id==='imgs'){imgs=imgs.concat([...t.files]).slice(0,8);$('#thumbs').innerHTML=imgs.map((f,i)=>`<img alt="Photo ${i+1}" src="${URL.createObjectURL(f)}">`).join('');t.value=''}});
 document.addEventListener('input',e=>{if(e.target.id==='rq'){rq=e.target.value;$('#rgrid').innerHTML=grid(Object.values(R).sort((a,b)=>(b.created||0)-(a.created||0)))}});
+document.addEventListener('submit',e=>{if(e.target.id!=='stadd')return;e.preventDefault();const inp=$('#sttext'),t=inp.value;const ok=addStaple(t);$('#ststat').textContent=ok?`${normI(t)} added. Add another or tap Done.`:normI(t)?'That one is already a staple.':'';if(ok)inp.value='';inp.focus()});
+document.addEventListener('toggle',e=>{if(e.target.id==='stdet')stOpen=e.target.open},true);
 document.addEventListener('submit',e=>{if(e.target.id!=='addx')return;e.preventDefault();const t=$('#xtext').value.trim();if(!t)return;LIST.extras=LIST.extras||[];LIST.extras.push({id:uid('x'),text:t,aisle:guessAisle(t),checked:false});saveList();render();$('#xtext').focus()});
 document.addEventListener('change',e=>{if(e.target.id==='dfile'&&e.target.files[0])readBackup(e.target.files[0])});
 document.addEventListener('change',e=>{const t=e.target;
