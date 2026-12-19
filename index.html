@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Household HQ</title>
-<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6EEE6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18130F" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Household HQ">
@@ -440,13 +440,48 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .ephoto input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
 .tg .cu{background:color-mix(in srgb,var(--g4) 30%,var(--bg));color:var(--ink)}
 .revbar .acts{margin-top:10px}
+
+/* Clay and sand (Dec 2026): warm sand ground, terracotta accent, apricot / honey / rose / olive gradients.
+   Calmer layout: one gradient header per tab, quiet lists, secondary actions one tap away. */
+:root{--bg:light-dark(#F6EEE6,#18130F);--card:light-dark(rgba(255,252,248,.72),rgba(38,30,25,.82));--soft:light-dark(#EEE1D4,#2B221C);--ink:light-dark(#2A1D16,#F6EEE6);--mut:light-dark(#6B5547,#C2AE9F);--line:light-dark(#E2D1C0,#3B2F27);--co:light-dark(#B0532C,#E89A74);--coS:light-dark(#F5DDCF,#3E261B);--on:light-dark(#FFFFFF,#18130F);--pk:light-dark(#A8433A,#F08C7E);--pkS:light-dark(#F6E1DC,#3A221E);--gold:light-dark(#B8860B,#E9B44C);
+--g1:light-dark(#EBA47E,#7E4530);--g2:light-dark(#F2CB7E,#6E5628);--g3:light-dark(#DC9191,#6E3434);--g4:light-dark(#BCC28E,#4C5230);
+--s1:light-dark(#F2D9C8,#3A271D);--s2:light-dark(#F4E3C2,#352B1B);--s3:light-dark(#E6E3CC,#2C2D1E);--s4:light-dark(#EDD3D0,#3A2524);--atm:light-dark(.42,.36)}
+.hero{padding:16px 18px;gap:12px;border-radius:28px;margin-bottom:14px}
+.hero h2{font-size:clamp(32px,4.6vw,42px)}
+.hhd{align-items:center}
+.hero .btn.sm.p{min-height:40px}
+.sd{min-height:54px}
+.lst{margin-bottom:14px}
+.gsum b{font-family:inherit;font-weight:600;font-size:20px}
+.gsum p{font-size:14px}
+.addx{margin:0 0 8px}
+.aisle{margin-top:6px}
+.ahd{min-height:40px;padding-top:8px}
+.ahd.done{color:var(--mut);opacity:.75}
+.gi .more{flex:none;width:44px;height:44px;border:0;background:none;color:var(--mut);font-size:18px;border-radius:99px}
+.gi .more:hover{background:var(--soft);color:var(--ink)}
+.srow{display:flex;gap:8px}.srow input{flex:1}.fbtn{flex:none}
+.fbtn b{font-size:12px;background:var(--co);color:var(--on);border-radius:99px;min-width:20px;padding:0 6px;line-height:20px}
+.rc{min-height:0;padding:12px 14px;border-radius:20px}
+.rc h3{margin:0 0 2px}
+.rhd{align-items:center}
+.rmeta{display:block;font-size:13px;color:var(--mut)}
+.rvl{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--gold) 18%,var(--card));border-radius:99px;padding:1px 8px}
+.chip.on{background:var(--ink);color:var(--bg)}
+.tk .cb{color:transparent}
+.tk .tb small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.tk.od .tb small{color:var(--pk);font-weight:500}
+details.lat{margin-top:0;background:none;padding:0 4px}
+.pick{display:grid;gap:8px}
+.pick .btn{justify-content:flex-start;min-height:56px;border-radius:18px;padding:10px 18px;text-align:left;flex-direction:column;align-items:flex-start;gap:0}
+.pick .btn small{font-weight:400;color:var(--mut);font-size:13px}
 </style>
 
 </head>
 <body>
 
 <div class="hdb"><header class="wrap hd" style="padding-inline:max(4vw,14px)">
-  <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><filter id="lgb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter><filter id="lgn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><clipPath id="lgc"><rect width="64" height="64" rx="15"/></clipPath></defs><g clip-path="url(#lgc)"><rect width="64" height="64" fill="#F1EBDF"/><g filter="url(#lgb)"><circle cx="16" cy="14" r="20" fill="#9CC28E"/><circle cx="50" cy="20" r="16" fill="#F4D56E"/><circle cx="46" cy="52" r="20" fill="#F29E7E"/><circle cx="12" cy="54" r="16" fill="#A2B3F0"/><circle cx="32" cy="34" r="10" fill="#CFE6D4"/></g><rect width="64" height="64" filter="url(#lgn)" opacity=".2" style="mix-blend-mode:multiply"/></g><g transform="translate(32 34) scale(1.05) translate(-32 -34)"><polygon points="15,33 32,17 32,33" fill="#fff"/><polygon points="32,17 49,33 32,33" fill="#fff" fill-opacity=".64"/><polygon points="18,33 32,33 32,51 18,51" fill="#fff" fill-opacity=".8"/><polygon points="32,33 46,33 46,51 32,51" fill="#fff"/><rect x="28.5" y="41" width="7" height="10" rx="1.2" fill="#3F5D44" fill-opacity=".85"/></g></svg><h1>Household <span>HQ</span></h1></div>
+  <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><filter id="lgb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter><filter id="lgn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><clipPath id="lgc"><rect width="64" height="64" rx="15"/></clipPath></defs><g clip-path="url(#lgc)"><rect width="64" height="64" fill="#F1EBDF"/><g filter="url(#lgb)"><circle cx="16" cy="14" r="20" fill="#9CC28E"/><circle cx="50" cy="20" r="16" fill="#F4D56E"/><circle cx="46" cy="52" r="20" fill="#F29E7E"/><circle cx="12" cy="54" r="16" fill="#A2B3F0"/><circle cx="32" cy="34" r="10" fill="#CFE6D4"/></g><rect width="64" height="64" filter="url(#lgn)" opacity=".2" style="mix-blend-mode:multiply"/></g><g transform="translate(32 34) scale(1.05) translate(-32 -34)"><polygon points="15,33 32,17 32,33" fill="#fff"/><polygon points="32,17 49,33 32,33" fill="#fff" fill-opacity=".64"/><polygon points="18,33 32,33 32,51 18,51" fill="#fff" fill-opacity=".8"/><polygon points="32,33 46,33 46,51 32,51" fill="#fff"/><rect x="28.5" y="41" width="7" height="10" rx="1.2" fill="#8A3E22" fill-opacity=".85"/></g></svg><h1>Household <span>HQ</span></h1></div>
   <button id="sync" class="dbtn" data-act="data" aria-label="Your data: connecting" title="Your data: connecting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/></svg><i></i></button>
 </header></div>
 <nav class="tabs" role="tablist"><div class="wrap">
@@ -537,18 +572,18 @@ if(aid){const n=document.getElementById(aid);if(n&&n!==a){n.focus();try{n.setSel
 const ckRow=(id,w)=>{const r=R[id],m=(w.batch||{})[id]??1;return`<div class="ck"><span>${esc(r.title)}</span><select data-batch="${id}" aria-label="Batch size">${[.5,1,2,3].map(x=>`<option value="${x}"${x===m?' selected':''}>${x===.5?'½':x}× batch</option>`).join('')}</select><small>${r.servings?nice(r.servings*m)+' servings':''}</small></div>`};
 function gCount(){const all=groceries(),st=LIST.staples||[],need=all.filter(e=>!st.includes(e.item)&&!LIST.have[e.key]),ex=LIST.extras||[];
 const chk=need.filter(e=>LIST.checked[e.key]).length+ex.filter(x=>x.checked).length;return{tot:need.length+ex.length,chk}}
-function vPlan(){const w=week(),today=dkey(new Date()),end=addD(ws,6),ck=cooking(),cur=dkey(ws)===dkey(startOf(new Date()));
+function vPlan(){const w=week(),today=dkey(new Date()),ck=cooking(),cur=dkey(ws)===dkey(startOf(new Date()));
 let si=selDay;if(si==null){si=0;for(let i=0;i<7;i++)if(dkey(addD(ws,i))===today)si=i}
 const sd=addD(ws,si),isT=dkey(sd)===today;
-let h=`<section class="hero"><div class="hhd"><div><p class="hsub">${fmt(ws)} – ${fmt(end)} · Prep Sat, ${fmt(addD(ws,-1))}</p><h2>${cur?'This week':'Week of '+fmt(ws)}</h2></div><div class="wkn">${cur?'':'<button class="btn sm" data-act="wk" data-n="0">This week</button>'}<button class="ib" data-act="wk" data-n="-7" aria-label="Previous week">‹</button><button class="ib" data-act="wk" data-n="7" aria-label="Next week">›</button></div></div><div class="strip">`;
+let h=`<section class="hero"><div class="hhd"><h2>${cur?'This week':'Week of '+fmt(ws)}</h2><div class="wkn">${cur?'':'<button class="btn sm" data-act="wk" data-n="0">This week</button>'}<button class="ib" data-act="wk" data-n="-7" aria-label="Previous week">‹</button><button class="ib" data-act="wk" data-n="7" aria-label="Next week">›</button></div></div><div class="strip">`;
 for(let i=0;i<7;i++){const d=addD(ws,i),n=MEALS.filter(([m])=>w.slots[i+'-'+m]).length;
 h+=`<button class="sd${i===si?' on':''}${dkey(d)===today?' td':''}" data-act="day" data-i="${i}" aria-pressed="${i===si}" aria-label="${DAYS[i]} ${fmt(d)}, ${n} meal${n===1?'':'s'} planned"><small>${DAYS[i][0]}</small><b>${d.getDate()}</b><i>${'<span></span>'.repeat(n)}</i></button>`}
 h+=`</div></section><section class="lst"><h3 class="lh">${isT?'Today · ':''}${fmt(sd,{weekday:'long'})}${isT?'':', '+fmt(sd)}</h3>`;
 for(const[m,lab]of MEALS){const k=si+'-'+m,v=w.slots[k],lo=v&&v.startsWith('lo:'),r=v&&R[lo?v.slice(3):v];
 h+=`<button class="mr${r?'':' empty'}" data-act="slot" data-k="${k}"><span class="ml">${lab}</span><span class="mt">${r?esc(r.title)+(lo?'<small>Leftovers</small>':''):'+ Add'}</span><span class="chev" aria-hidden="true">›</span></button>`}
 h+='</section>';
-const hj=dueSoon(7),gc=gCount();
-h+=`<div class="tiles"><button class="tile g0" data-act="cook"><span>Cooking</span><b>${ck.length}</b><small>recipe${ck.length===1?'':'s'} · prep Sat</small></button><button class="tile g1" data-act="tab" data-t="groceries"><span>Groceries</span><b>${gc.tot-gc.chk}</b><small>left to buy</small></button>${hj.length?`<button class="tile g2 wide" data-act="tab" data-t="house"><span>House this week</span><b>${hj.length}</b><small>${esc(hj.slice(0,3).map(t=>t.title).join(' · '))}${hj.length>3?' …':''}</small></button>`:''}</div>`;
+const hj=dueSoon(7);
+h+=`<section class="lst"><h3 class="lh">Coming up</h3><button class="mr" data-act="cook"><span class="ml">Cooking</span><span class="mt">${ck.length} recipe${ck.length===1?'':'s'}<small>Prep Saturday, ${fmt(addD(ws,-1))}</small></span><span class="chev" aria-hidden="true">›</span></button>${hj.length?`<button class="mr" data-act="tab" data-t="house"><span class="ml">House</span><span class="mt">${hj.length} due<small>${esc(hj.slice(0,2).map(t=>t.title).join(' · '))}${hj.length>2?' …':''}</small></span><span class="chev" aria-hidden="true">›</span></button>`:''}</section>`;
 if(!Object.keys(w.slots).length)h+=`<p class="note">Tap a meal to pick a recipe or mark it as leftovers. Each recipe you cook goes on the grocery list once, scaled by its batch size.</p>`;
 return h}
 function sCook(){const w=week(),ck=cooking();
@@ -556,21 +591,29 @@ open(`<h2>This week’s cooking</h2>${ck.length?ck.map(id=>ckRow(id,w)).join('')
 function sGroc(){const gc=gCount();
 open(`<h2>Grocery list</h2><div class="acts"><button class="btn p" data-act="pdf">Export PDF</button><button class="btn" data-act="copy">Copy list</button><button class="btn" data-act="clearchk"${gc.chk?'':' disabled'}>Clear checked</button></div><div class="acts"><button class="btn" data-act="close">Done</button></div>`)}
 
+/* Guesses an aisle for a typed extra from ingredients already in the recipe box. */
+function guessAisle(t){const q=String(t||'').trim().toLowerCase();if(!q)return'Other';const c={};
+for(const r of Object.values(R))for(const g of r.ingredients||[]){const it=String(g.item||'').toLowerCase();if(it&&(it===q||q.includes(it)||it.includes(q))&&AISLES.includes(g.aisle))c[g.aisle]=(c[g.aisle]||0)+(it===q?3:1)}
+const b=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];return b||'Other'}
 function vList(){const all=groceries(),st=LIST.staples||[],need=[],have=[],stp=[];
 for(const e of all){if(st.includes(e.item))stp.push(e);else if(LIST.have[e.key])have.push(e);else need.push(e)}
 const ex=LIST.extras||[],chk=need.filter(e=>LIST.checked[e.key]).length+ex.filter(x=>x.checked).length,tot=need.length+ex.length;
 const C=2*Math.PI*26,pct=tot?chk/tot:0,nck=cooking().length;
-let h=`<section class="hero hg"><div class="hhd"><div><p class="hsub">Week of ${fmt(ws)}</p><h2>Groceries</h2></div><button class="ib" data-act="gmore" aria-label="List options: export PDF, copy, clear checked">⋯</button></div><div class="gsum"><svg viewBox="0 0 64 64" width="60" height="60" aria-hidden="true"><circle cx="32" cy="32" r="26" class="rt"></circle><circle cx="32" cy="32" r="26" class="rf" stroke-dasharray="${(pct*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"></circle></svg><p><b>${tot-chk} to buy</b>${chk} in the cart · ${nck} recipe${nck===1?'':'s'}</p></div></section>`;
+let h=`<section class="hero hg"><div class="hhd"><h2>Groceries</h2><button class="ib" data-act="gmore" aria-label="List options: export PDF, copy, clear checked">⋯</button></div><div class="gsum"><svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><circle cx="32" cy="32" r="26" class="rt"></circle><circle cx="32" cy="32" r="26" class="rf" stroke-dasharray="${(pct*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"></circle></svg><p><b>${tot-chk} to buy</b>${chk} in the cart · ${nck} recipe${nck===1?'':'s'}</p></div></section>`;
+h+=`<form class="addx" id="addx"><input id="xtext" placeholder="Add an item…" aria-label="Add an item"><button class="btn p">Add</button></form>`;
 if(!tot&&!have.length)h+=`<div class="empty-s">Nothing on the list yet. Plan some meals and your list builds itself.<div class="acts" style="justify-content:center"><button class="btn p" data-act="tab" data-t="plan">Plan the week</button></div></div>`;
 const as=AISLES.map(a=>({a,items:need.filter(e=>e.aisle===a),xs:ex.filter(x=>(x.aisle||'Other')===a)})).filter(o=>o.items.length||o.xs.length);
-const lft=o=>o.items.filter(e=>!LIST.checked[e.key]).length+o.xs.filter(x=>!x.checked).length,first=(as.find(o=>lft(o))||{}).a;
-as.forEach((o,ai)=>{const{a,items,xs}=o,n=lft(o),op=aisT[a]??(a===first);
-if(!op){h+=`<button class="ftile g${ai%4}" data-act="ais" data-a="${esc(a)}" aria-expanded="false"><b>${a}</b><span>${n?n+' left':'All in the cart'} ›</span></button>`;return}
-h+=`<section class="aisle"><button class="ahd" data-act="ais" data-a="${esc(a)}" aria-expanded="true"><span>${a}</span><span>${n} left</span></button>`+items.map(e=>{const on=LIST.checked[e.key];return`<div class="gi${on?' on':''}"><button class="cb" data-act="chk" data-k="${esc(e.key)}" aria-label="${on?'Uncheck':'Check'} ${esc(e.item)}" aria-pressed="${!!on}">${on?'✓':''}</button><div class="tx"><span class="q">${esc(qtyOf(e))}</span> ${esc(e.item)}<small>${esc(e.from.join(' · '))}</small></div><div class="ex"><button class="btn sm" data-act="have" data-k="${esc(e.key)}">Have it</button></div></div>`}).join('')+xs.map(x=>`<div class="gi${x.checked?' on':''}"><button class="cb" data-act="xchk" data-id="${esc(x.id)}" aria-label="${x.checked?'Uncheck':'Check'} ${esc(x.text)}" aria-pressed="${!!x.checked}">${x.checked?'✓':''}</button><div class="tx">${esc(x.text)}<small>Added by you</small></div><div class="ex"><button class="btn sm" data-act="xdel" data-id="${esc(x.id)}" aria-label="Remove ${esc(x.text)}">Remove</button></div></div>`).join('')+'</section>'});
-h+=`<form class="addx" id="addx"><input id="xtext" placeholder="Add anything else…" aria-label="Extra item"><select id="xaisle" aria-label="Aisle">${AISLES.map(a=>`<option${a==='Other'?' selected':''}>${a}</option>`).join('')}</select><button class="btn p">Add</button></form>`;
+for(const{a,items,xs}of as){const n=items.filter(e=>!LIST.checked[e.key]).length+xs.filter(x=>!x.checked).length,op=aisT[a]??(n>0);
+h+=`<section class="aisle"><button class="ahd${n?'':' done'}" data-act="ais" data-a="${esc(a)}" aria-expanded="${op}"><span>${a}</span><span>${n?n+' left':'All in the cart'} ${op?'':'›'}</span></button>`;
+if(op)h+=items.map(e=>{const on=LIST.checked[e.key];return`<div class="gi${on?' on':''}"><button class="cb" data-act="chk" data-k="${esc(e.key)}" aria-label="${on?'Uncheck':'Check'} ${esc(e.item)}" aria-pressed="${!!on}">${on?'✓':''}</button><div class="tx"><span class="q">${esc(qtyOf(e))}</span> ${esc(e.item)}</div><button class="more" data-act="gitem" data-k="${esc(e.key)}" aria-label="More for ${esc(e.item)}">⋯</button></div>`}).join('')+xs.map(x=>`<div class="gi${x.checked?' on':''}"><button class="cb" data-act="xchk" data-id="${esc(x.id)}" aria-label="${x.checked?'Uncheck':'Check'} ${esc(x.text)}" aria-pressed="${!!x.checked}">${x.checked?'✓':''}</button><div class="tx">${esc(x.text)}</div><button class="more" data-act="xitem" data-id="${esc(x.id)}" aria-label="More for ${esc(x.text)}">⋯</button></div>`).join('');
+h+='</section>'}
 if(have.length)h+=`<details><summary>Already have (${have.length})</summary>${have.map(e=>`<div class="gi"><div class="tx"><span class="q">${esc(qtyOf(e))}</span> ${esc(e.item)}</div><div class="ex"><button class="btn sm" data-act="need" data-k="${esc(e.key)}">Need it</button><button class="btn sm" data-act="staple" data-i="${esc(e.item)}">Always have</button></div></div>`).join('')}</details>`;
-h+=`<details${stp.length?'':''}><summary>Pantry staples, skipped automatically (${st.length})</summary><p class="note">Items you always keep in stock. ${stp.length?'This week they cover: '+esc(stp.map(e=>e.item).join(', '))+'.':''}</p>${st.map(s=>`<div class="gi"><div class="tx">${esc(s)}</div><div class="ex"><button class="btn sm" data-act="unstaple" data-i="${esc(s)}">Remove</button></div></div>`).join('')}</details>`;
+h+=`<details><summary>Pantry staples, skipped automatically (${st.length})</summary><p class="note">Items you always keep in stock. ${stp.length?'This week they cover: '+esc(stp.map(e=>e.item).join(', '))+'.':''}</p>${st.map(s=>`<div class="gi"><div class="tx">${esc(s)}</div><div class="ex"><button class="btn sm" data-act="unstaple" data-i="${esc(s)}">Remove</button></div></div>`).join('')}</details>`;
 return h}
+function sGItem(k){const e=groceries().find(x=>x.key===k);if(!e)return;
+open(`<h2>${esc(e.item)}</h2><p class="mut" style="margin-top:0">${esc(qtyOf(e))}${e.from.length?' · for '+esc(e.from.join(', ')):''} · ${esc(e.aisle)}</p><div class="pick"><button class="btn" data-act="have" data-k="${esc(k)}">Already have it<small>Skip it this week</small></button><button class="btn" data-act="staple" data-i="${esc(e.item)}">Always have it<small>Add to pantry staples and skip it every week</small></button><button class="btn" data-act="close">Cancel</button></div>`)}
+function sXItem(id){const x=(LIST.extras||[]).find(x=>x.id===id);if(!x)return;
+open(`<h2>${esc(x.text)}</h2><p class="mut" style="margin-top:0">Added by you</p><div class="fld"><label for="xa2">Aisle</label><select id="xa2" data-xid="${esc(id)}">${AISLES.map(a=>`<option${a===(x.aisle||'Other')?' selected':''}>${a}</option>`).join('')}</select></div><div class="acts"><button class="btn" data-act="xdel" data-id="${esc(id)}">Remove from list</button><button class="btn p" data-act="close">Done</button></div>`)}
 
 /* recipe repository: fields, normalization, review */
 const CATS=['Breakfast & brunch','Soups & stews','Salads','Main dishes','Sides & vegetables','Grains, rice & noodles','Sauces, dressings & condiments','Appetizers & snacks','Baking & desserts','Drinks'];
@@ -643,37 +686,46 @@ if(tagF==='__fav'&&!r.fav)return false;if(tagF==='__rev'&&!needsRev(r))return fa
 if(catF&&(catF==='__none'?!!r.category:r.category!==catF))return false;if(kwF&&!(r.keywords||[]).includes(kwF))return false;if(cuF&&!(r.cuisines||[]).includes(cuF))return false;if(!q)return true;
 const hay=[r.title,r.category,...(r.keywords||[]),...(r.cuisines||[]),...(r.tags||[]),...(r.ingredients||[]).map(g=>g.item),r.notes,(r.tcmNotes||{}).nature].join(' ').toLowerCase();return q.split(/\s+/).every(w=>hay.includes(w))})}
 function vRecipes(){const list=Object.values(R).sort((a,b)=>(b.created||0)-(a.created||0)),all=Object.values(R),rev=all.filter(needsRev).length;
-const cc={};let none=0;for(const r of all){if(r.category)cc[r.category]=(cc[r.category]||0)+1;else none++}
-const kc={};for(const r of all)for(const k of r.keywords||[])kc[k]=(kc[k]||0)+1;
-const kws=Object.keys(kc).sort((a,b)=>kc[b]-kc[a]||a.localeCompare(b));
-const uc={};for(const r of all)for(const c of r.cuisines||[])uc[c]=(uc[c]||0)+1;const cus=Object.keys(uc).sort((a,b)=>uc[b]-uc[a]||a.localeCompare(b));
-if(catF&&catF!=='__none'&&!cc[catF])catF='';if(kwF&&!kc[kwF])kwF='';if(cuF&&!uc[cuF])cuF='';
-let h=`<section class="hero hr"><div class="hhd"><div><p class="hsub">${all.length} recipe${all.length===1?'':'s'}</p><h2>Recipe box</h2></div></div><div class="wkn"><button class="btn sm p" data-act="import">Import a recipe</button><button class="btn sm" data-act="manual">Add by hand</button><button class="btn sm" data-act="rio">Import or export</button></div></section><input id="rq" type="search" placeholder="Search titles, ingredients, keywords" value="${esc(rq)}" aria-label="Search recipes">
-<div class="rfl"><select id="catf" aria-label="Category"><option value="">All categories (${all.length})</option>${allCats().filter(c=>cc[c]).map(c=>`<option value="${esc(c)}"${catF===c?' selected':''}>${esc(c)} (${cc[c]})</option>`).join('')}${none?`<option value="__none"${catF==='__none'?' selected':''}>No category (${none})</option>`:''}</select>${cus.length?`<select id="cuf" aria-label="Cuisine"><option value="">Any cuisine</option>${cus.map(c=>`<option value="${esc(c)}"${cuF===c?' selected':''}>${esc(c)} (${uc[c]})</option>`).join('')}</select>`:''}${kws.length?`<select id="kwf" aria-label="Keyword"><option value="">Any keyword</option>${kws.map(k=>`<option value="${esc(k)}"${kwF===k?' selected':''}>${esc(k)} (${kc[k]})</option>`).join('')}</select>`:''}</div>
-<div class="chips"><button class="chip favc" data-act="tag" data-t="__fav" aria-pressed="${tagF==='__fav'}">★ Favorites (${all.filter(r=>r.fav).length})</button>${rev?`<button class="chip revc" data-act="tag" data-t="__rev" aria-pressed="${tagF==='__rev'}">Needs review (${rev})</button>`:''}${TAGS.map(t=>`<button class="chip" data-act="tag" data-t="${t}" aria-pressed="${tagF===t}">${t}</button>`).join('')}</div><div id="rgrid">${grid(list)}</div>`;
+const cats=new Set(all.map(r=>r.category).filter(Boolean)),kws=new Set(all.flatMap(r=>r.keywords||[])),cus=new Set(all.flatMap(r=>r.cuisines||[]));
+if(catF&&catF!=='__none'&&!cats.has(catF))catF='';if(kwF&&!kws.has(kwF))kwF='';if(cuF&&!cus.has(cuF))cuF='';
+const mealT=tagF&&tagF[0]!=='_'?tagF:'',nf=[catF,cuF,kwF,mealT].filter(Boolean).length;
+const act=[catF?['catF',catF==='__none'?'No category':catF]:null,cuF?['cuF',cuF]:null,kwF?['kwF',kwF]:null,mealT?['tagF',mealT]:null].filter(Boolean);
+let h=`<section class="hero hr"><div class="hhd"><h2>Recipes</h2><button class="btn sm p" data-act="radd">+ Add</button></div></section><div class="srow"><input id="rq" type="search" placeholder="Search ${all.length} recipe${all.length===1?'':'s'}" value="${esc(rq)}" aria-label="Search recipes"><button class="btn fbtn" data-act="rfilt" aria-label="Filter${nf?', '+nf+' on':''}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter${nf?` <b>${nf}</b>`:''}</button></div>
+<div class="chips"><button class="chip favc" data-act="tag" data-t="__fav" aria-pressed="${tagF==='__fav'}">★ Favorites</button>${rev?`<button class="chip revc" data-act="tag" data-t="__rev" aria-pressed="${tagF==='__rev'}">Needs review (${rev})</button>`:''}${act.map(([f,l])=>`<button class="chip on" data-act="unf" data-f="${f}" aria-label="Remove filter ${esc(l)}">${esc(l)} ×</button>`).join('')}</div><div id="rgrid">${grid(list)}</div>`;
 if(list.some(r=>r.sample))h+='<p class="note">The three sample recipes are here so you can try the planner. Delete them anytime.</p>';
 return h}
 function grid(list){const f=rFilter(list);
 if(!list.length)return`<div class="empty-s">Your recipe box is empty. Snap a cookbook page, upload screenshots or paste a recipe to start.</div>`;
 if(!f.length)return`<p class="mut">No recipes match.</p>`;
-return`<div class="rgrid">${f.map(r=>{const tl=r.totalMinutes!=null?tmin(r.totalMinutes):'';return`<div class="rcw"><button class="rc" data-act="open" data-id="${esc(r.id)}"><div class="rhd">${badge(r)}<div><h3>${esc(r.title)}</h3>${r.category?`<span class="rcat">${esc(r.category)}</span>`:''}</div></div><div class="tg">${needsRev(r)?`<span class="rv">${stLab(stOf(r))}</span>`:''}${(r.cuisines||[]).map(c=>`<span class="cu">${esc(c)}</span>`).join('')}${(r.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div><small class="mut">${(r.ingredients||[]).length} ingredients${tl?' · '+esc(tl):''}${r.servings?' · serves '+esc(nice(r.servings)):''}${r.source?' · '+esc(host(r.source)):''}</small></button>${favBtn(r)}</div>`}).join('')}</div>`}
+return`<div class="rgrid">${f.map(r=>{const tl=r.totalMinutes!=null?tmin(r.totalMinutes):'',meta=[r.category,tl,r.servings?'serves '+nice(r.servings):''].filter(Boolean);return`<div class="rcw"><button class="rc" data-act="open" data-id="${esc(r.id)}"><div class="rhd">${badge(r)}<div><h3>${esc(r.title)}</h3>${meta.length?`<span class="rmeta">${esc(meta.join(' · '))}</span>`:''}${needsRev(r)?`<span class="rvl">${stLab(stOf(r))}</span>`:''}</div></div></button>${favBtn(r)}</div>`}).join('')}</div>`}
+function sRAdd(){open(`<h2>Add a recipe</h2><div class="pick"><button class="btn" data-act="import">From photos or text<small>Cookbook pages, screenshots or a pasted recipe. Claude reads it for you.</small></button><button class="btn" data-act="manual">By hand<small>Type it in yourself</small></button><button class="btn" data-act="rio">From a recipe file<small>Import or export a Household HQ recipe file</small></button><button class="btn" data-act="close">Cancel</button></div>`)}
+function sRFilter(){const all=Object.values(R),cc={},uc={},kc={};let none=0;
+for(const r of all){if(r.category)cc[r.category]=(cc[r.category]||0)+1;else none++;for(const c of r.cuisines||[])uc[c]=(uc[c]||0)+1;for(const k of r.keywords||[])kc[k]=(kc[k]||0)+1}
+const by=o=>Object.keys(o).sort((a,b)=>o[b]-o[a]||a.localeCompare(b)),mealT=tagF&&tagF[0]!=='_'?tagF:'';
+open(`<h2>Filter recipes</h2><div class="fld"><label for="catf">Category</label><select id="catf"><option value="">All categories (${all.length})</option>${allCats().filter(c=>cc[c]).map(c=>`<option value="${esc(c)}"${catF===c?' selected':''}>${esc(c)} (${cc[c]})</option>`).join('')}${none?`<option value="__none"${catF==='__none'?' selected':''}>No category (${none})</option>`:''}</select></div>
+${Object.keys(uc).length?`<div class="fld"><label for="cuf">Cuisine</label><select id="cuf"><option value="">Any cuisine</option>${by(uc).map(c=>`<option value="${esc(c)}"${cuF===c?' selected':''}>${esc(c)} (${uc[c]})</option>`).join('')}</select></div>`:''}
+${Object.keys(kc).length?`<div class="fld"><label for="kwf">Keyword</label><select id="kwf"><option value="">Any keyword</option>${by(kc).map(k=>`<option value="${esc(k)}"${kwF===k?' selected':''}>${esc(k)} (${kc[k]})</option>`).join('')}</select></div>`:''}
+<p class="lab">Meal and style</p><div class="chips">${TAGS.map(t=>`<button class="chip" data-act="ftag" data-t="${t}" aria-pressed="${mealT===t}">${t}</button>`).join('')}</div>
+<div class="acts"><button class="btn p" data-act="close">Show recipes</button><button class="btn" data-act="fclear">Clear filters</button></div>`)}
 const favBtn=r=>`<button class="fav${r.fav?' on':''}" data-act="fav" data-id="${esc(r.id)}" aria-pressed="${!!r.fav}" aria-label="${r.fav?'Remove from favorites':'Mark as favorite'}: ${esc(r.title)}">${r.fav?'★':'☆'}</button>`;
-const tRow=t=>`<div class="gi tk${daysTo(t.next)<0?' od':''}"><button class="cb" data-act="done" data-id="${esc(t.id)}" aria-label="Mark ${esc(t.title)} done">✓</button><button class="tb" data-act="task" data-id="${esc(t.id)}">${esc(t.title)}<small>${dueLab(t.next)} · every ${esc(t.every)} mo${t.area?' · '+esc(t.area):''}</small></button><div class="ex"><button class="btn sm" data-act="snooze" data-id="${esc(t.id)}">+2 wks</button></div></div>`;
+const tRow=t=>`<div class="gi tk${daysTo(t.next)<0?' od':''}"><button class="cb" data-act="done" data-id="${esc(t.id)}" aria-label="Mark ${esc(t.title)} done">✓</button><button class="tb" data-act="task" data-id="${esc(t.id)}">${esc(t.title)}<small>${dueLab(t.next)}</small></button></div>`;
 const SLAB=['Ideas','Quoting','Booked','Doing','Done'];
 const pCard=(p,si)=>`<div class="pc"><button class="pt" data-act="proj" data-id="${esc(p.id)}"><strong>${esc(p.title)}</strong>${p.contractor?`<small>${esc(p.contractor)}</small>`:''}${p.quote?`<small class="qt">$${esc(Number(p.quote).toLocaleString())}</small>`:''}${p.area?`<small>${esc(p.area)}</small>`:''}${(()=>{const u=ups(p);return u.length?`<small class="lu"><b>${esc(fmt(pk(u[0].date)||new Date()))}:</b> ${esc(u[0].text.length>90?u[0].text.slice(0,90)+'…':u[0].text)}${u.length>1?` <em>(${u.length} updates)</em>`:''}</small>`:''})()}</button><div class="mv">${si>0?`<button class="btn sm" data-act="mv" data-id="${esc(p.id)}" data-d="-1" aria-label="Move back to ${STAGES[si-1]}">‹</button>`:''}${si<4?`<button class="btn sm" data-act="mv" data-id="${esc(p.id)}" data-d="1">${STAGES[si+1]} ›</button>`:''}</div></div>`;
-function vHouse(){const ds=dueSoon(30),all=Object.values(T).sort((a,b)=>daysTo(a.next)-daysTo(b.next)),pr=Object.values(P);
-const od=ds.filter(t=>daysTo(t.next)<0).length,soon=ds.length-od;
-let h=`<section class="hero hh"><div class="hhd"><div><p class="hsub">${od?od+' overdue':'Nothing overdue'}${soon?` · ${soon} due soon`:''}</p><h2>House</h2></div><div class="wkn"><button class="btn sm p" data-act="newtask">+ Task</button><button class="btn sm" data-act="newproj">+ Project</button></div></div></section>`;
-h+=`<section class="lst"><h3 class="lh">Due in the next 30 days</h3>${ds.length?ds.map(tRow).join(''):'<p class="mut">Nothing due. Enjoy the house.</p>'}</section>`;
+function vHouse(){const all=Object.values(T).sort((a,b)=>daysTo(a.next)-daysTo(b.next)),pr=Object.values(P);
+const od=all.filter(t=>daysTo(t.next)<0),soon=all.filter(t=>{const n=daysTo(t.next);return n>=0&&n<=30}),later=all.filter(t=>daysTo(t.next)>30);
+let h=`<section class="hero hh"><div class="hhd"><h2>House</h2><button class="btn sm p" data-act="hadd">+ Add</button></div></section>`;
+if(od.length)h+=`<section class="lst"><h3 class="lh">Overdue</h3>${od.map(tRow).join('')}</section>`;
+h+=`<section class="lst"><h3 class="lh">Next 30 days</h3>${soon.length?soon.map(tRow).join(''):'<p class="mut">Nothing due. Enjoy the house.</p>'}</section>`;
+if(later.length)h+=`<details class="lat"><summary>Later (${later.length})</summary>${later.map(tRow).join('')}</details>`;
 const by=STAGES.map(s=>pr.filter(p=>(STAGES.includes(p.status)?p.status:'Ideas')===s).sort((a,b)=>(a.created||0)-(b.created||0)));
 const sf=STAGES.includes(stF)?stF:(STAGES.find((s,i)=>i<4&&by[i].length)||'Ideas'),fi=STAGES.indexOf(sf);
-h+=`<h3 class="lh" style="padding:0 4px">Projects</h3><div class="stg">${STAGES.map((s,i)=>`<button class="st g${i}${i===fi?' on':''}" data-act="stg" data-s="${s}" aria-pressed="${i===fi}" aria-label="${s}: ${by[i].length}"><b>${by[i].length}</b><span>${SLAB[i]}</span></button>`).join('')}</div>`;
+h+=`<h3 class="lh" style="padding:0 4px;margin-top:18px">Projects</h3><div class="stg">${STAGES.map((s,i)=>`<button class="st g${i}${i===fi?' on':''}" data-act="stg" data-s="${s}" aria-pressed="${i===fi}" aria-label="${s}: ${by[i].length}"><b>${by[i].length}</b><span>${SLAB[i]}</span></button>`).join('')}</div>`;
 h+=`<div class="pcl">${by[fi].map(p=>pCard(p,fi)).join('')||`<p class="mut" style="margin:4px">No projects in ${sf}.</p>`}</div>`;
-h+=`<details open><summary>All maintenance (${all.length})</summary>${all.map(tRow).join('')||'<p class="mut">No tasks yet.</p>'}</details>`;
 if(all.some(t=>t.sample))h+='<p class="note">The maintenance list starts from a typical northern Illinois old-house checklist. Edit, re-date or delete any task.</p>';
 return h}
+function sHAdd(){open(`<h2>Add to the house</h2><div class="pick"><button class="btn" data-act="newtask">Maintenance task<small>Something that repeats, like a filter or gutters</small></button><button class="btn" data-act="newproj">Project<small>A one-off job, from idea to done</small></button><button class="btn" data-act="close">Cancel</button></div>`)}
 function sTask(id){const t=id&&T[id]?T[id]:{id:uid('t'),title:'',area:'Systems',every:12,next:dkey(new Date()),last:'',notes:''};
-open(`<h2>${id?'Edit task':'New maintenance task'}</h2><div class="fld"><label for="tt">Task</label><input id="tt" value="${esc(t.title)}" placeholder="Replace furnace filter"></div><div class="fld"><label for="ta">Area</label><select id="ta">${AREAS.map(a=>`<option${a===t.area?' selected':''}>${a}</option>`).join('')}</select></div><div class="fld"><label for="te">Repeats every</label><select id="te">${[1,3,6,12,24,36,60].map(n=>`<option value="${n}"${n==t.every?' selected':''}>${n} month${n>1?'s':''}</option>`).join('')}</select></div><div class="fld"><label for="tn">Next due</label><input id="tn" type="date" value="${esc(t.next)}"></div>${t.last?`<p class="ro">Last done ${fmt(pk(t.last),{month:'short',day:'numeric',year:'numeric'})}</p>`:''}<div class="fld"><label for="tno">Notes</label><textarea id="tno" rows="3" placeholder="Filter size, who to call…">${esc(t.notes||'')}</textarea></div><div class="acts"><button class="btn or" data-act="savetask" data-id="${esc(t.id)}">Save</button>${id?`<button class="btn" data-act="deltask" data-id="${esc(t.id)}">Delete</button>`:''}<button class="btn" data-act="close">Cancel</button></div><p id="estat" class="stat err" role="status"></p>`)}
+open(`<h2>${id?'Edit task':'New maintenance task'}</h2><div class="fld"><label for="tt">Task</label><input id="tt" value="${esc(t.title)}" placeholder="Replace furnace filter"></div><div class="fld"><label for="ta">Area</label><select id="ta">${AREAS.map(a=>`<option${a===t.area?' selected':''}>${a}</option>`).join('')}</select></div><div class="fld"><label for="te">Repeats every</label><select id="te">${[1,3,6,12,24,36,60].map(n=>`<option value="${n}"${n==t.every?' selected':''}>${n} month${n>1?'s':''}</option>`).join('')}</select></div><div class="fld"><label for="tn">Next due</label><input id="tn" type="date" value="${esc(t.next)}"></div>${t.last?`<p class="ro">Last done ${fmt(pk(t.last),{month:'short',day:'numeric',year:'numeric'})}</p>`:''}<div class="fld"><label for="tno">Notes</label><textarea id="tno" rows="3" placeholder="Filter size, who to call…">${esc(t.notes||'')}</textarea></div><div class="acts"><button class="btn or" data-act="savetask" data-id="${esc(t.id)}">Save</button>${id?`<button class="btn" data-act="snooze" data-id="${esc(t.id)}">Push back 2 weeks</button><button class="btn" data-act="deltask" data-id="${esc(t.id)}">Delete</button>`:''}<button class="btn" data-act="close">Cancel</button></div><p id="estat" class="stat err" role="status"></p>`)}
 const ups=p=>(Array.isArray(p.updates)?p.updates:[]).slice().sort((a,b)=>(b.at||0)-(a.at||0));
 const updList=p=>{const u=ups(p);return u.length?u.map(x=>`<div class="up"><div><time>${esc(fmt(pk(x.date)||new Date(),{month:'short',day:'numeric',year:'numeric'}))}</time><p>${esc(x.text)}</p></div><button class="rm" data-act="delupd" data-id="${esc(p.id)}" data-u="${esc(x.id)}" aria-label="Delete update">×</button></div>`).join(''):'<p class="mut" style="font-size:14px">No updates yet.</p>'};
 function readProj(id){const title=$('#pt').value.trim();if(!title){$('#estat').textContent='Name the project first.';return null}const old=P[id]||{created:Date.now()};const q=parseFloat(String($('#pq').value).replace(/[$,]/g,''));return Object.assign({},old,{id,title,status:$('#ps').value,area:$('#pa').value,contractor:$('#pc').value.trim(),quote:isNaN(q)?'':q,notes:$('#pn').value.trim()})}
@@ -929,17 +981,25 @@ case'slot':sSlot(k);break;
 case'pick':{const w=week();if(b.dataset.v)w.slots[k]=b.dataset.v;else delete w.slots[k];savePlan();close();render();break}
 case'prep':sPrep();break;
 case'chk':LIST.checked[k]=!LIST.checked[k];if(!LIST.checked[k])delete LIST.checked[k];saveList();render();break;
-case'have':LIST.have[k]=true;delete LIST.checked[k];saveList();render();toast('Moved to “Already have”');break;
+case'have':close();LIST.have[k]=true;delete LIST.checked[k];saveList();render();toast('Moved to “Already have”');break;
 case'need':delete LIST.have[k];saveList();render();break;
-case'staple':{const i=b.dataset.i;LIST.staples=LIST.staples||[];if(!LIST.staples.includes(i))LIST.staples.push(i);saveList();render();toast(`${i} added to pantry staples`);break}
+case'staple':{close();const i=b.dataset.i;LIST.staples=LIST.staples||[];if(!LIST.staples.includes(i))LIST.staples.push(i);saveList();render();toast(`${i} added to pantry staples`);break}
 case'unstaple':LIST.staples=(LIST.staples||[]).filter(s=>s!==b.dataset.i);saveList();render();break;
 case'xchk':{const x=(LIST.extras||[]).find(x=>x.id===id);if(x){x.checked=!x.checked;saveList();render()}break}
-case'xdel':LIST.extras=(LIST.extras||[]).filter(x=>x.id!==id);saveList();render();break;
+case'xdel':close();LIST.extras=(LIST.extras||[]).filter(x=>x.id!==id);saveList();render();break;
 case'clearchk':close();LIST.checked={};LIST.extras=(LIST.extras||[]).filter(x=>!x.checked);saveList();render();toast('Checked items cleared');break;
 case'pdf':exportPdf(b);break;
 case'copy':close();navigator.clipboard.writeText(listText()).then(()=>toast('List copied')).catch(()=>toast('Copying isn’t allowed here'));break;
 case'tag':tagF=tagF===b.dataset.t?'':b.dataset.t;render();break;
 case'import':sImport();break;
+case'radd':sRAdd();break;
+case'rfilt':sRFilter();break;
+case'ftag':tagF=tagF===b.dataset.t?'':b.dataset.t;render();sRFilter();break;
+case'fclear':catF=cuF=kwF='';if(tagF&&tagF[0]!=='_')tagF='';render();sRFilter();break;
+case'unf':{const f=b.dataset.f;if(f==='catF')catF='';else if(f==='cuF')cuF='';else if(f==='kwF')kwF='';else tagF='';render();break}
+case'gitem':sGItem(k);break;
+case'xitem':sXItem(id);break;
+case'hadd':sHAdd();break;
 case'rio':sRecipeIO();break;
 case'rexp':exportRecipes(b);break;
 case'rimpgo':applyRecipes();break;
@@ -960,7 +1020,7 @@ case'fav':{const r=R[id];if(r){const n=Object.assign({},r,{fav:!r.fav});saveReci
 case'newtask':sTask(null);break;
 case'task':sTask(id);break;
 case'done':{const t=T[id];if(t){const n=Object.assign({},t,{last:dkey(new Date()),next:dkey(addM(today0(),+t.every||12))});saveTask(n);render();toast(`Done. Next due ${fmt(pk(n.next),{month:'short',day:'numeric',year:'numeric'})}`)}break}
-case'snooze':{const t=T[id];if(t){const base=daysTo(t.next)<0?today0():pk(t.next)||today0();saveTask(Object.assign({},t,{next:dkey(addD(base,14))}));render();toast('Pushed back two weeks')}break}
+case'snooze':{const t=T[id];if(t){const base=daysTo(t.next)<0?today0():pk(t.next)||today0();saveTask(Object.assign({},t,{next:dkey(addD(base,14))}));close();render();toast('Pushed back two weeks')}break}
 case'savetask':{const title=$('#tt').value.trim();if(!title){$('#estat').textContent='Name the task.';break}const old=T[id]||{};saveTask(Object.assign({},old,{id,title,area:$('#ta').value,every:+$('#te').value,next:$('#tn').value||dkey(new Date()),notes:$('#tno').value.trim(),last:old.last||''}));close();render();toast('Task saved');break}
 case'deltask':if(b.dataset.armed){delTask(id);close();render();toast('Task deleted')}else{b.dataset.armed='1';b.textContent='Tap again to delete';b.classList.add('pk')}break;
 case'newproj':sProj(null);break;
@@ -975,12 +1035,13 @@ document.addEventListener('change',e=>{const t=e.target;
 if(t.dataset.batch){const w=week();w.batch=w.batch||{};w.batch[t.dataset.batch]=+t.value;savePlan();render();if(t.closest('#shb'))sCook()}
 if(t.id==='imgs'){imgs=imgs.concat([...t.files]).slice(0,8);$('#thumbs').innerHTML=imgs.map((f,i)=>`<img alt="Photo ${i+1}" src="${URL.createObjectURL(f)}">`).join('');t.value=''}});
 document.addEventListener('input',e=>{if(e.target.id==='rq'){rq=e.target.value;$('#rgrid').innerHTML=grid(Object.values(R).sort((a,b)=>(b.created||0)-(a.created||0)))}});
-document.addEventListener('submit',e=>{if(e.target.id!=='addx')return;e.preventDefault();const t=$('#xtext').value.trim();if(!t)return;LIST.extras=LIST.extras||[];LIST.extras.push({id:uid('x'),text:t,aisle:$('#xaisle').value,checked:false});saveList();render();$('#xtext').focus()});
+document.addEventListener('submit',e=>{if(e.target.id!=='addx')return;e.preventDefault();const t=$('#xtext').value.trim();if(!t)return;LIST.extras=LIST.extras||[];LIST.extras.push({id:uid('x'),text:t,aisle:guessAisle(t),checked:false});saveList();render();$('#xtext').focus()});
 document.addEventListener('change',e=>{if(e.target.id==='dfile'&&e.target.files[0])readBackup(e.target.files[0])});
 document.addEventListener('change',e=>{const t=e.target;
 if(t.id==='rfile'&&t.files[0])readRecipeFile(t.files[0]);
 if(t.id==='ephf'&&t.files[0]){setPhoto(t.files[0]);t.value=''}
 if(t.id==='catf'){catF=t.value;render()}
+if(t.id==='xa2'){const x=(LIST.extras||[]).find(x=>x.id===t.dataset.xid);if(x){x.aisle=t.value;saveList();render()}}
 if(t.id==='kwf'){kwF=t.value;render()}
 if(t.id==='cuf'){cuF=t.value;render()}
 if(t.name==='rsame'||t.name==='rdup'){const n=rCount(),g=$('#rgo');if(g)g.textContent=`Add ${n} recipe${n===1?'':'s'}`}
