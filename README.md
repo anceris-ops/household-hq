@@ -6,7 +6,7 @@ A warm, practical home app for planning meals, building the grocery list, and ke
 
 - **Plan:** a Sunday-to-Saturday week with breakfast, lunch and dinner slots, leftovers, batch sizes (½× to 3×), and a Saturday prep view.
 - **Groceries:** builds the list from the week's plan, combines repeat ingredients across recipes, groups items by aisle, and has check-off, "Have it", pantry staples, extras, Copy, and a printable two-column PDF with three blank lines for later additions.
-- **Recipes:** a recipe repository with import from cookbook photos, social-video screenshots or pasted text (read by Claude), categories, searchable keywords, meal-planning tags, timings, notes, optional traditional culinary context, a review queue for incomplete recipes, favorites, and recipe-only JSON import and export.
+- **Recipes:** a recipe repository with import from cookbook photos, social-video screenshots or pasted text (read by Claude), categories, searchable keywords, meal-planning tags, timings, notes, optional traditional culinary context, a review queue for incomplete recipes, favorites, a photo of the finished dish on each card and recipe, and recipe-only JSON import and export.
 - **House:** a due-soon list, recurring maintenance with a ✓-to-reschedule button, a project board (Ideas → Quoting → Scheduled → In progress → Done) with contractor, quote, details and a dated updates log.
 
 ## Running it
@@ -24,6 +24,7 @@ npx serve .
 | Data storage | Synced across devices (artifact `db`) | This browser only (`localStorage`) |
 | Recipe import with Claude | Yes (`sample` capability with images) | Not available. Use "Enter by hand" |
 | PDF export | Yes (`downloads` capability) | Yes (direct browser download) |
+| Recipe photos | Shown to everyone; editors can add, change or remove them (`assets` capability) | Not available. Cards show the category badge |
 
 The app checks for `window.claude` and falls back automatically.
 
@@ -59,7 +60,7 @@ On a phone, open the site and use **Add to Home Screen** (Share menu on iPhone, 
 
 | Store | Path | Shape |
 |---|---|---|
-| Recipes | `recipes/<id>` | `{title, category, keywords[], tags[], servings, prepMinutes, cookMinutes, totalMinutes, equipment[], ingredients[{qty, unit, item, note, aisle, group?, optional?, unsure?}], steps[], notes, substitutions, storageNotes, reheatingNotes, nutritionNotes, source, sourceCredit, sourceFiles[], reviewStatus, warnings[], tcmNotes?, fav, created}` (see Recipe fields) |
+| Recipes | `recipes/<id>` | `{title, category, keywords[], tags[], servings, prepMinutes, cookMinutes, totalMinutes, equipment[], ingredients[{qty, unit, item, note, aisle, group?, optional?, unsure?}], steps[], notes, substitutions, storageNotes, reheatingNotes, nutritionNotes, source, sourceCredit, sourceFiles[], reviewStatus, warnings[], tcmNotes?, image?, fav, created}` (see Recipe fields) |
 | Week plan | `hq/plan` | `{weeks: {"YYYY-MM-DD" (Sunday): {slots: {"<day>-<b/l/d>": recipeId or "lo:recipeId"}, batch: {recipeId: n}}}}` |
 | Grocery state | `hq/list` | `{checked{}, have{}, staples[], extras[{id, text, aisle, checked}]}` |
 | Maintenance | `tasks/<id>` | `{title, area, every (months), next, last, notes}` |
@@ -78,6 +79,7 @@ Everything beyond `title`, `servings`, `tags`, `ingredients`, `steps`, `source`,
 - `reviewStatus`: `needs-review`, `incomplete` or `ready`. `warnings` lists what needs checking. Recipes that aren't ready show a review bar with **Looks good, mark ready** (sets `ready`, clears the ingredient `unsure` flags, keeps the warnings as history and stamps `reviewedAt`) and **Edit**. The **Needs review** filter lists them.
 - `nutritionNotes`: general notes only. Any numbers must be labelled as estimates with their assumptions.
 - `tcmNotes`: optional, labelled "Traditional culinary context": `{nature, flavors[], season, method, rationale, source, confidence}`. It is never a health claim.
+- `image`: optional photo of the finished dish, `{asset, source?}`. `asset` is an artifact asset id served at `/_blob/<asset>`; `source` records where it came from (for example `{name, at}` for a video frame, or `{name: "added in the app", at}`). Cards show it in place of the category badge and the recipe view shows it under the title; if it fails to load the badge comes back. Photos added in the app are shrunk to 1000px before upload. Recipe photos are never committed to this repo.
 
 ## Recipe import and export
 
