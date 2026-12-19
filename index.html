@@ -229,7 +229,7 @@ details.ed[open]{padding-bottom:8px}
 @media(min-width:700px){.ir{grid-template-columns:70px 86px minmax(0,1.3fr) minmax(0,1fr) 130px 44px}.ir .n,.ir .i,.ir .a{grid-column:auto}.ir .rm{grid-column:auto}}
 .warn{background:color-mix(in srgb,var(--gold) 10%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));border-radius:10px;padding:10px 12px;font-size:15px;margin:10px 0}
 .ing{padding-left:18px}.ing li{margin:3px 0}
-ol.st li{margin:6px 0}
+ol.steps li{margin:6px 0}
 .pr h3{font-size:16px;margin:18px 0 4px;color:var(--co)}
 .addp{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .addp select{width:auto}
@@ -703,7 +703,7 @@ const src=imgSrc(r);
 open(`<div class="vhd">${src?'':badge(r,1)}<div><h2>${esc(r.title)}</h2>${r.category?`<p class="rcat">${esc(r.category)}</p>`:''}</div></div>${src?`<div class="vimg"><img src="${esc(src)}" alt="${esc(r.title)}" decoding="async"></div>`:''}<button class="btn sm favt${r.fav?' on':''}" data-act="fav" data-id="${esc(id)}" data-v="1" aria-pressed="${!!r.fav}">${r.fav?'★ Favorite':'☆ Mark as favorite'}</button>
 ${st!=='ready'?`<div class="warn revbar"><b>${stLab(st)}.</b>${w.length?`<ul class="wl">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:' Check this recipe before cooking from it.'}<p class="mut" style="margin:8px 0 0">Check it against your screenshot or video. Fix anything with Edit, or mark it ready if it looks right.</p><div class="acts"><button class="btn p" data-act="approve" data-id="${esc(id)}">Looks good, mark ready</button><button class="btn" data-act="edit" data-id="${esc(id)}">Edit</button></div></div>`:''}
 <div class="tg" style="margin-top:8px">${(r.cuisines||[]).map(c=>`<span class="cu">${esc(c)}</span>`).join('')}${(r.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}${(r.keywords||[]).map(k=>`<span class="kw">${esc(k)}</span>`).join('')}</div>
-${meta?`<p class="mut">${meta}</p>`:''}<h3>Ingredients</h3>${ingList(r)}<h3>Method</h3>${(r.steps||[]).length?`<ol class="st">${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:'<p class="mut">No method saved yet.</p>'}
+${meta?`<p class="mut">${meta}</p>`:''}<h3>Ingredients</h3>${ingList(r)}<h3>Method</h3>${(r.steps||[]).length?`<ol class="steps">${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:'<p class="mut">No method saved yet.</p>'}
 ${sec('Notes',r.notes)}${sec('Substitutions',r.substitutions)}${sec('Storage',r.storageNotes)}${sec('Reheating',r.reheatingNotes)}${sec('Nutrition notes',r.nutritionNotes)}${tcmHtml(r.tcmNotes)}
 ${r.sourceCredit?`<p class="mut">From ${esc(r.sourceCredit)}</p>`:''}${r.source&&/^https:\/\//.test(r.source)?`<p class="mut">Source: <a href="${esc(r.source)}" target="_blank" rel="noopener">${esc(host(r.source))}</a></p>`:r.source?`<p class="mut">Source: ${esc(r.source)}</p>`:''}
 ${(r.sourceFiles||[]).length?`<details class="ed"><summary>Source files (${r.sourceFiles.length})</summary><ul class="sfl">${r.sourceFiles.map(sfItem).join('')}</ul></details>`:''}
@@ -840,7 +840,7 @@ else if(i.kind==='same'&&same==='update'){const old=R[i.r.id]||{};saveRecipe(nor
 rpend=null;close();tab='recipes';render();toast(n||u?[n?`${n} added`:'',u?`${u} updated`:''].filter(Boolean).join(', '):'Nothing to add')}
 
 function sPrep(){const w=week(),ck=cooking();
-open(`<h2>Saturday prep</h2><p class="mut" style="margin-top:0">For the week of ${fmt(ws)}. Prep day is Saturday, ${fmt(addD(ws,-1))}.</p><div class="pr">${ck.map(id=>{const r=R[id],m=(w.batch||{})[id]??1;return`<h3>${esc(r.title)}${m!==1?` · ${m===.5?'½':m}× batch`:''}</h3><ul class="ing">${(r.ingredients||[]).map(g=>`<li>${esc(ingTx(g,m))}</li>`).join('')}</ul><ol class="st">${(r.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`}).join('')}</div>`)}
+open(`<h2>Saturday prep</h2><p class="mut" style="margin-top:0">For the week of ${fmt(ws)}. Prep day is Saturday, ${fmt(addD(ws,-1))}.</p><div class="pr">${ck.map(id=>{const r=R[id],m=(w.batch||{})[id]??1;return`<h3>${esc(r.title)}${m!==1?` · ${m===.5?'½':m}× batch`:''}</h3><ul class="ing">${(r.ingredients||[]).map(g=>`<li>${esc(ingTx(g,m))}</li>`).join('')}</ul><ol class="steps">${(r.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`}).join('')}</div>`)}
 
 function listText(){const st=LIST.staples||[],need=groceries().filter(e=>!st.includes(e.item)&&!LIST.have[e.key]&&!LIST.checked[e.key]),ex=(LIST.extras||[]).filter(x=>!x.checked);let t=`Groceries, week of ${fmt(ws)}\n`;for(const a of AISLES){const it=need.filter(e=>e.aisle===a).map(e=>`- ${qtyOf(e)} ${e.item}`.replace('-  ','- ')),xs=ex.filter(x=>(x.aisle||'Other')===a).map(x=>'- '+x.text);if(it.length||xs.length)t+=`\n${a}\n${it.concat(xs).join('\n')}\n`}return t}
 
