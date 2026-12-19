@@ -481,6 +481,24 @@ details.lat{margin-top:0;background:none;padding:0 4px}
 /* Flat oatmeal ground (no background bloom or grain) and one shared header gradient on every tab */
 body::before,body::after{display:none}
 .hero,.hero.hg,.hero.hh,.hero.hr{background:radial-gradient(80% 90% at 8% 8%,color-mix(in srgb,var(--g1) 85%,transparent),transparent 70%),radial-gradient(70% 90% at 96% 18%,color-mix(in srgb,var(--g2) 80%,transparent),transparent 70%),radial-gradient(70% 80% at 60% 100%,color-mix(in srgb,var(--g3) 65%,transparent),transparent 70%),var(--soft)}
+/* Home hub (Dec 2026): today in the header, flat tinted tiles per area */
+.hdt{margin:0 0 4px;font-size:13px;font-weight:700;color:color-mix(in srgb,var(--ink) 80%,transparent)}
+.tng{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border:0;border-radius:99px;background:color-mix(in srgb,var(--card) 72%,transparent);padding:6px 14px;color:var(--ink);font-size:15px;text-align:left}
+.tng img{width:36px;height:36px;margin-left:-8px;border-radius:99px;object-fit:cover;flex:none}
+.tng b{font-weight:700;flex:none}.tng span:not(.chev){flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tng .emp{color:var(--co);font-weight:600}
+.hub{display:grid;gap:10px;margin:0 0 18px}
+.hub3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ht{border:0;border-radius:22px;padding:14px;background:var(--s1);color:var(--ink);text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:96px}
+.ht.t2{background:var(--s2)}.ht.t3{background:var(--s4)}.ht.t4{background:var(--s3)}
+.ht svg{width:22px;height:22px}
+.ht b{display:block;font-size:15px;font-weight:700;line-height:1.25}
+.ht small{display:block;font-size:13px;font-weight:500;color:color-mix(in srgb,var(--ink) 75%,transparent)}
+.hrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;width:100%}.hrow small{white-space:nowrap}
+.mws{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%}
+.mws span{background:color-mix(in srgb,var(--card) 75%,transparent);border-radius:10px;min-height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700}
+.mws span.td{background:var(--ink);color:var(--bg)}
+.mws i{display:flex;gap:2px;height:4px}.mws u{width:4px;height:4px;border-radius:9px;background:currentColor}
+@media(min-width:700px){.hub{grid-template-columns:minmax(0,1.2fr) minmax(0,2fr)}}
 </style>
 
 </head>
@@ -491,7 +509,8 @@ body::before,body::after{display:none}
   <button id="sync" class="dbtn" data-act="data" aria-label="Your data: connecting" title="Your data: connecting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z"/></svg><i></i></button>
 </header></div>
 <nav class="tabs" role="tablist"><div class="wrap">
-  <button class="tab" role="tab" data-act="tab" data-t="plan" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Plan</span></button>
+  <button class="tab" role="tab" data-act="tab" data-t="home" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Home</span></button>
+  <button class="tab" role="tab" data-act="tab" data-t="plan" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Plan</span></button>
   <button class="tab" role="tab" data-act="tab" data-t="groceries" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8.5h14l-1.1 10.6a2 2 0 0 1-2 1.9H8.1a2 2 0 0 1-2-1.9z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span>Groceries</span></button>
   <button class="tab" role="tab" data-act="tab" data-t="recipes" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18.5V5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2 2 2 0 0 0 2 2h12"/><path d="M9 7.5h6"/></svg><span>Recipes</span></button>
   <button class="tab" role="tab" data-act="tab" data-t="house" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5.5h4V20"/></svg><span>House</span></button>
@@ -519,7 +538,7 @@ const defList=()=>({checked:{},have:{},staples:['salt','black pepper'],extras:[]
 let T={},P={},selDay=null,aisT={},stF='';
 const STAGES=['Ideas','Quoting','Scheduled','In progress','Done'];
 const AREAS=['Exterior','Interior','Systems','Yard & garden','Safety'];
-let R={},PLAN={weeks:{}},LIST=defList(),mode='loading',db=null,sample=null,assets=null,tab='plan',rq='',tagF='',imgs=[];
+let R={},PLAN={weeks:{}},LIST=defList(),mode='loading',db=null,sample=null,assets=null,tab='home',rq='',tagF='',imgs=[];
 const clone=o=>JSON.parse(JSON.stringify(o));
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
@@ -577,12 +596,32 @@ function render(){const a=document.activeElement,aid=a&&a.id,pos=a&&a.selectionS
 document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
 setSync();
 if(mode==='loading'){$('#main').innerHTML='<p class="mut">Loading your kitchen…</p>';return}
-$('#main').innerHTML=tab==='plan'?vPlan():tab==='groceries'?vList():tab==='house'?vHouse():vRecipes();
+$('#main').innerHTML=tab==='home'?vHome():tab==='plan'?vPlan():tab==='groceries'?vList():tab==='house'?vHouse():vRecipes();
 if(aid){const n=document.getElementById(aid);if(n&&n!==a){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}}
 
 const ckRow=(id,w)=>{const r=R[id],m=(w.batch||{})[id]??1;return`<div class="ck"><span>${esc(r.title)}</span><select data-batch="${id}" aria-label="Batch size">${[.5,1,2,3].map(x=>`<option value="${x}"${x===m?' selected':''}>${x===.5?'½':x}× batch</option>`).join('')}</select><small>${r.servings?nice(r.servings*m)+' servings':''}</small></div>`};
 function gCount(){const all=groceries(),st=LIST.staples||[],need=all.filter(e=>!isStaple(e.item,st)&&!LIST.have[e.key]),ex=LIST.extras||[];
 const chk=need.filter(e=>LIST.checked[e.key]).length+ex.filter(x=>x.checked).length;return{tot:need.length+ex.length,chk}}
+/* Home: today first, then one tile per area. Dinner shows only in the header, never twice. */
+const HIC={groceries:'<path d="M5 8.5h14l-1.1 10.6a2 2 0 0 1-2 1.9H8.1a2 2 0 0 1-2-1.9z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/>',recipes:'<path d="M5 18.5V5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2 2 2 0 0 0 2 2h12"/><path d="M9 7.5h6"/>',house:'<path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M10 20v-5.5h4V20"/>'};
+const hTile=(t,cls,name,sub)=>`<button class="ht ${cls}" data-act="tab" data-t="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HIC[t]}</svg><span><b>${name}</b><small>${sub}</small></span></button>`;
+function vHome(){const now=new Date(),hr=now.getHours(),ti=now.getDay(),tw=(PLAN.weeks||{})[dkey(startOf(now))]||{slots:{}};
+const at=m=>{const v=tw.slots[ti+'-'+m],lo=!!v&&v.startsWith('lo:'),r=v&&R[lo?v.slice(3):v];return r?{r,lo}:null};
+const din=at('d'),im=din&&imgSrc(din.r);
+let h=`<section class="hero"><div><p class="hdt">${fmt(now,{weekday:'long',month:'short',day:'numeric'})}</p><h2>${hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'}</h2></div>`;
+h+=din?`<button class="tng" data-act="open" data-id="${esc(din.r.id)}">${im?`<img src="${im}" alt="">`:''}<b>Tonight</b><span>${esc(din.r.title)}${din.lo?' · leftovers':''}</span><span class="chev" aria-hidden="true">›</span></button>`:`<button class="tng" data-act="hslot" data-k="${ti}-d"><b>Tonight</b><span class="emp">Pick a dinner</span><span class="chev" aria-hidden="true">›</span></button>`;
+h+='</section>';
+const w=week(),cur=dkey(ws)===dkey(startOf(now)),n=Object.values(w.slots).filter(Boolean).length,today=dkey(now);
+let mw='';for(let i=0;i<7;i++){const d=addD(ws,i),c=MEALS.filter(([m])=>w.slots[i+'-'+m]).length;mw+=`<span class="${dkey(d)===today?'td':''}">${DAYS[i][0]}<i>${'<u></u>'.repeat(c)}</i></span>`}
+const g=gCount(),left=g.tot-g.chk,nr=Object.keys(R).length,due=dueSoon(0);
+h+=`<div class="hub"><button class="ht hmw" data-act="tab" data-t="plan" aria-label="Meals ${cur?'this':'next'} week: ${n} of 21 planned"><span class="hrow"><b>Meals ${cur?'this':'next'} week</b><small>${n} of 21 planned ›</small></span><span class="mws" aria-hidden="true">${mw}</span></button><div class="hub3">`;
+h+=hTile('groceries','t2','Groceries',g.tot?(left?`${left} to buy`:'All in the cart'):'List is empty');
+h+=hTile('recipes','t3','Recipes',nr?`${nr} saved`:'Add your first');
+h+=hTile('house','t4','House',due.length?`${due.length} due`:'All clear');
+h+='</div></div><section class="lst"><h3 class="lh">Today</h3>';
+for(const[m,lab]of MEALS.slice(0,2)){const s=at(m);h+=s?`<button class="mr" data-act="open" data-id="${esc(s.r.id)}"><span class="ml">${lab}</span><span class="mt">${esc(s.r.title)}${s.lo?'<small>Leftovers</small>':''}</span><span class="chev" aria-hidden="true">›</span></button>`:`<button class="mr empty" data-act="hslot" data-k="${ti}-${m}"><span class="ml">${lab}</span><span class="mt">+ Add</span><span class="chev" aria-hidden="true">›</span></button>`}
+h+=due.map(tRow).join('')+'</section>';
+return h}
 function vPlan(){const w=week(),today=dkey(new Date()),ck=cooking(),cur=dkey(ws)===dkey(startOf(new Date()));
 let si=selDay;if(si==null){si=0;for(let i=0;i<7;i++)if(dkey(addD(ws,i))===today)si=i}
 const sd=addD(ws,si),isT=dkey(sd)===today;
@@ -593,8 +632,7 @@ h+=`</div></section><section class="lst"><h3 class="lh">${isT?'Today · ':''}${f
 for(const[m,lab]of MEALS){const k=si+'-'+m,v=w.slots[k],lo=v&&v.startsWith('lo:'),r=v&&R[lo?v.slice(3):v];
 h+=`<button class="mr${r?'':' empty'}" data-act="slot" data-k="${k}"><span class="ml">${lab}</span><span class="mt">${r?esc(r.title)+(lo?'<small>Leftovers</small>':''):'+ Add'}</span><span class="chev" aria-hidden="true">›</span></button>`}
 h+='</section>';
-const hj=dueSoon(7);
-h+=`<section class="lst"><h3 class="lh">Coming up</h3><button class="mr" data-act="cook"><span class="ml">Cooking</span><span class="mt">${ck.length} recipe${ck.length===1?'':'s'}<small>Prep Saturday, ${fmt(addD(ws,-1))}</small></span><span class="chev" aria-hidden="true">›</span></button>${hj.length?`<button class="mr" data-act="tab" data-t="house"><span class="ml">House</span><span class="mt">${hj.length} due<small>${esc(hj.slice(0,2).map(t=>t.title).join(' · '))}${hj.length>2?' …':''}</small></span><span class="chev" aria-hidden="true">›</span></button>`:''}</section>`;
+h+=`<section class="lst"><h3 class="lh">Prep day</h3><button class="mr" data-act="cook"><span class="ml">Cooking</span><span class="mt">${ck.length} recipe${ck.length===1?'':'s'}<small>Saturday, ${fmt(addD(ws,-1))}</small></span><span class="chev" aria-hidden="true">›</span></button></section>`;
 if(!Object.keys(w.slots).length)h+=`<p class="note">Tap a meal to pick a recipe or mark it as leftovers. Each recipe you cook goes on the grocery list once, scaled by its batch size.</p>`;
 return h}
 function sCook(){const w=week(),ck=cooking();
@@ -1004,6 +1042,7 @@ case'gmore':sGroc();break;
 case'ais':aisT[b.dataset.a]=b.getAttribute('aria-expanded')!=='true';render();break;
 case'stg':stF=b.dataset.s;render();break;
 case'slot':sSlot(k);break;
+case'hslot':ws=startOf(new Date());selDay=new Date().getDay();sSlot(k);break;
 case'pick':{const w=week(),[pi,pm]=k.split('-'),pl=MEALS.find(x=>x[0]===pm)[1].toLowerCase(),v=b.dataset.v,was=w.slots[k];if(v)w.slots[k]=v;else delete w.slots[k];savePlan();close();render();if(!v&&was){const r=R[was.startsWith('lo:')?was.slice(3):was];toast(`${r?r.title:'Meal'} removed from ${DAYS[pi]} ${pl}`)}else if(v&&!v.startsWith('lo:')&&R[v])toast(`Added to ${DAYS[pi]} ${pl}`);break}
 case'peek':sPeek(k,id,!!b.dataset.cur);break;
 case'addstaple':sStaple();break;
